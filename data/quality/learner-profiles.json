@@ -1,0 +1,547 @@
+[
+  {
+    "id": "p01",
+    "name": "Basis 3 voetbal en spanning",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 3,
+      "readingMotivation": 1,
+      "readingAbility": 2,
+      "readingDifficulty": 1,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {
+        "spanning": 5
+      },
+      "storyPreferences": [
+        "sport",
+        "spanning"
+      ],
+      "interests": [
+        "voetbal"
+      ],
+      "primaryInterest": "voetbal",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p02",
+    "name": "Kader 3 games en mysterie",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 3,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": 5,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "technologie",
+        "mysterie"
+      ],
+      "interests": [
+        "games"
+      ],
+      "primaryInterest": "games",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p03",
+    "name": "GT 4 oorlog en geschiedenis",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": 4,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "oorlog"
+      ],
+      "interests": [
+        "oorlog",
+        "geschiedenis"
+      ],
+      "primaryInterest": "oorlog",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p04",
+    "name": "Basis 2 humor en dieren",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 2,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {
+        "humor": 5
+      },
+      "storyPreferences": [
+        "humor"
+      ],
+      "interests": [
+        "dieren"
+      ],
+      "primaryInterest": "dieren",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p05",
+    "name": "Kader 4 romantiek en vriendschap",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {
+        "romantiek": 5
+      },
+      "storyPreferences": [
+        "romantiek",
+        "vriendschap"
+      ],
+      "interests": [
+        "verliefdheid",
+        "vriendschap"
+      ],
+      "primaryInterest": "verliefdheid",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p06",
+    "name": "GT 3 fantasy en magie",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 3,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": 5,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "fantasy"
+      ],
+      "interests": [
+        "fantasy",
+        "magie"
+      ],
+      "primaryInterest": "fantasy",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p07",
+    "name": "Basis 4 sport en actie",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "sport",
+        "actie"
+      ],
+      "interests": [
+        "voetbal",
+        "andere sport"
+      ],
+      "primaryInterest": "voetbal",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p08",
+    "name": "Kader 2 horror",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 2,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {
+        "horror": 5
+      },
+      "storyPreferences": [
+        "horror"
+      ],
+      "interests": [
+        "monsters"
+      ],
+      "primaryInterest": "monsters",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p09",
+    "name": "GT 4 psychologie en emoties",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {
+        "emotioneel": 5
+      },
+      "storyPreferences": [
+        "psychologie",
+        "emotioneel"
+      ],
+      "interests": [
+        "identiteit"
+      ],
+      "primaryInterest": "identiteit",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p10",
+    "name": "Basis 3 zeer weinig leesmotivatie",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 3,
+      "readingMotivation": 1,
+      "readingAbility": 1,
+      "readingDifficulty": 1,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "school"
+      ],
+      "interests": [
+        "vriendschap"
+      ],
+      "primaryInterest": "vriendschap",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p11",
+    "name": "Kader 3 hoge leesmotivatie",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 3,
+      "readingMotivation": 4,
+      "readingAbility": 3,
+      "readingDifficulty": 4,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "technologie"
+      ],
+      "interests": [
+        "wetenschap"
+      ],
+      "primaryInterest": "wetenschap",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p12",
+    "name": "GT 2 sciencefiction",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 2,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": 5,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "sciencefiction"
+      ],
+      "interests": [
+        "sciencefiction"
+      ],
+      "primaryInterest": "sciencefiction",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p13",
+    "name": "Basis 1 paarden en dieren",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 1,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "vriendschap"
+      ],
+      "interests": [
+        "paarden",
+        "dieren"
+      ],
+      "primaryInterest": "paarden",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false,
+      "ageMax": 13
+    }
+  },
+  {
+    "id": "p14",
+    "name": "Kader 4 misdaad",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "misdaad",
+        "mysterie"
+      ],
+      "interests": [
+        "criminaliteit"
+      ],
+      "primaryInterest": "criminaliteit",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p15",
+    "name": "GT 3 realistische verhalen",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 3,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": 1,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "school"
+      ],
+      "interests": [
+        "familie",
+        "school"
+      ],
+      "primaryInterest": "familie",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p16",
+    "name": "Basis 4 kort en eenvoudig",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 4,
+      "readingMotivation": 2,
+      "readingAbility": 1,
+      "readingDifficulty": 1,
+      "readingSpeed": null,
+      "maxPages": 150,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "humor"
+      ],
+      "interests": [
+        "vriendschap"
+      ],
+      "primaryInterest": "vriendschap",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p17",
+    "name": "Kader 3 spannend zonder horror",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 3,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [
+        "horror"
+      ],
+      "themes": {
+        "spanning": 5,
+        "horror": 0
+      },
+      "storyPreferences": [
+        "spanning"
+      ],
+      "interests": [
+        "criminaliteit"
+      ],
+      "primaryInterest": "criminaliteit",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p18",
+    "name": "GT 4 complexe verhalen",
+    "profile": {
+      "level": "gt",
+      "schoolYear": 4,
+      "readingMotivation": 4,
+      "readingAbility": 3,
+      "readingDifficulty": 5,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "psychologie"
+      ],
+      "interests": [
+        "geschiedenis"
+      ],
+      "primaryInterest": "geschiedenis",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p19",
+    "name": "Kader 2 social media",
+    "profile": {
+      "level": "kader",
+      "schoolYear": 2,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [
+        "technologie"
+      ],
+      "interests": [
+        "social media",
+        "influencers"
+      ],
+      "primaryInterest": "social media",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  },
+  {
+    "id": "p20",
+    "name": "Basis 3 zonder interesses",
+    "profile": {
+      "level": "basis",
+      "schoolYear": 3,
+      "readingMotivation": 2,
+      "readingAbility": 2,
+      "readingDifficulty": null,
+      "readingSpeed": null,
+      "maxPages": null,
+      "realismFantasy": null,
+      "avoidTopics": [],
+      "themes": {},
+      "storyPreferences": [],
+      "interests": [],
+      "primaryInterest": "",
+      "language": null,
+      "requireAvailable": false,
+      "requireReadingSuitability": false
+    }
+  }
+]

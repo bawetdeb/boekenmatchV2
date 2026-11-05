@@ -1,0 +1,1392 @@
+{
+  "baselineCommit": "a0ab0a7",
+  "bookCount": 1550,
+  "excelRows": 1529,
+  "coverage": {
+    "levels": 45,
+    "schoolYear": 45,
+    "readingDifficulty": 45,
+    "readingSpeed": 45,
+    "chapterLength": 45,
+    "pages": 45,
+    "ageMin": 45,
+    "ageMax": 45,
+    "summary": 1133,
+    "language": 175,
+    "isbn": 24
+  },
+  "modeCounts": {
+    "evidence": 1088,
+    "legacy": 462
+  },
+  "eligible": 1128,
+  "results": [
+    {
+      "id": "p01",
+      "name": "Basis 3 voetbal en spanning",
+      "books": [
+        {
+          "id": "b097",
+          "title": "Buitenspel",
+          "author": "Margje Woodrow",
+          "score": 95,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij voetbal",
+            "Veel sport en spanning",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b024",
+          "title": "Achtste-groepers huilen niet",
+          "author": "Jacques Vriens",
+          "score": 81,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij voetbal",
+            "Veel sport",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0492",
+          "title": "Cool als Collina",
+          "author": "Haak, Arjan van den",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1321",
+          "title": "Heerestraat & Rozenlaan",
+          "author": "Tongeren, Carlie",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0630",
+          "title": "Tijdrovers",
+          "author": "Jonge, Tanja de",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "Kader 3 games en mysterie",
+      "books": [
+        {
+          "id": "b007",
+          "title": "Erebos",
+          "author": "Ursula Poznanski",
+          "score": 86,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij games",
+            "Veel technologie en mysterie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b002",
+          "title": "Password",
+          "author": "Mirjam Mous",
+          "score": 85,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij games",
+            "Veel technologie en mysterie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0333",
+          "title": "Superhelden2.nl",
+          "author": "Driel, Marcel van",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij games",
+            "Aanwijzingen voor technologie",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b041",
+          "title": "Het leven van een loser: bekijk het maar!",
+          "author": "Jeff Kinney",
+          "score": 65,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij games",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0275",
+          "title": "Glitch game",
+          "author": "Danckers, Evy",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij games",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "GT 4 oorlog en geschiedenis",
+      "books": [
+        {
+          "id": "excel-Sheet-0031",
+          "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944",
+          "author": "Arnothy, Christine",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij oorlog en geschiedenis",
+            "Aanwijzingen voor oorlog",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0219",
+          "title": "Familiegeheim",
+          "author": "Cazemier, Caja  & Letterie, Martine",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij oorlog en geschiedenis",
+            "Aanwijzingen voor oorlog",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0454",
+          "title": "ijzeren maagd",
+          "author": "Goudsmit, Bobje",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij oorlog en geschiedenis",
+            "Aanwijzingen voor oorlog",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0092",
+          "title": "Vriend of vijand",
+          "author": "Binsbergen, Liesbeth van",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij oorlog en geschiedenis",
+            "Aanwijzingen voor oorlog",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0372",
+          "title": "dragers van het eikenblad",
+          "author": "Flanagan, John",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij oorlog en geschiedenis",
+            "Aanwijzingen voor oorlog",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "Basis 2 humor en dieren",
+      "books": [
+        {
+          "id": "excel-Sheet-0363",
+          "title": "Vervloekingen",
+          "author": "Eve, Laure",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij dieren",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1152",
+          "title": "jacht",
+          "author": "Shephard, Megan",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij dieren",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0775",
+          "title": "Reinaert de vos....gerapt",
+          "author": "May, Charlie",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij dieren",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1080",
+          "title": "Niemands bruid",
+          "author": "Rosoff, Meg",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij dieren",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0642",
+          "title": "Blikvanger",
+          "author": "Kammeijer, Victor",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij dieren",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "Kader 4 romantiek en vriendschap",
+      "books": [
+        {
+          "id": "b036",
+          "title": "Hoe overleef ik mezelf?",
+          "author": "Francine Oomen",
+          "score": 92,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij verliefdheid en vriendschap",
+            "Veel romantiek en vriendschap",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1102",
+          "title": "Piratenzoon",
+          "author": "Ruggenberg, Rob",
+          "score": 85,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij verliefdheid en vriendschap",
+            "Aanwijzingen voor romantiek en vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1035",
+          "title": "Op zoek naar Masimo : Bekentenissen van Georgia Nicolson",
+          "author": "Rennison, Louise ; Ottens, Esther [ vert. ]",
+          "score": 85,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij verliefdheid en vriendschap",
+            "Aanwijzingen voor romantiek en vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0819",
+          "title": "Schaduw van de tijd",
+          "author": "Minkman, Jen",
+          "score": 85,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij verliefdheid en vriendschap",
+            "Aanwijzingen voor romantiek en vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0293",
+          "title": "Chemie",
+          "author": "De Kock, Kaat",
+          "score": 85,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij verliefdheid en vriendschap",
+            "Aanwijzingen voor romantiek en vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "GT 3 fantasy en magie",
+      "books": [
+        {
+          "id": "b066",
+          "title": "Vlammen",
+          "author": "Suzanne Collins",
+          "score": 86,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij fantasy en magie",
+            "Veel fantasy",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0432",
+          "title": "Herfstroos",
+          "author": "Gibbs, Abigail",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij fantasy en magie",
+            "Aanwijzingen voor fantasy",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1464",
+          "title": "koningskronieken",
+          "author": "West, Anne",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij fantasy en magie",
+            "Aanwijzingen voor fantasy",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1106",
+          "title": "Luka, en het levensvuur",
+          "author": "Rushdie, Salman",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij fantasy en magie",
+            "Aanwijzingen voor fantasy",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b073",
+          "title": "Harry Potter en de steen der wijzen",
+          "author": "J.K. Rowling",
+          "score": 82,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij fantasy en magie",
+            "Veel fantasy",
+            "Past bij jouw niveau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "Basis 4 sport en actie",
+      "books": [
+        {
+          "id": "b097",
+          "title": "Buitenspel",
+          "author": "Margje Woodrow",
+          "score": 85,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij voetbal",
+            "Veel sport",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0492",
+          "title": "Cool als Collina",
+          "author": "Haak, Arjan van den",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal en andere sport",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0557",
+          "title": "Buitenspel : einde van een droom",
+          "author": "Hoefnagel, Marian",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal en andere sport",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b024",
+          "title": "Achtste-groepers huilen niet",
+          "author": "Jacques Vriens",
+          "score": 79,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij voetbal",
+            "Veel sport",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1321",
+          "title": "Heerestraat & Rozenlaan",
+          "author": "Tongeren, Carlie",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij voetbal",
+            "Aanwijzingen voor sport",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "Kader 2 horror",
+      "books": [
+        {
+          "id": "excel-Sheet-0315",
+          "title": "Marijn bij de lorredraaiers",
+          "author": "Diekmann, Miep",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij monsters",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1138",
+          "title": "Necromancer",
+          "author": "Scott, Michael; Gulik, Henny van",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij monsters",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1053",
+          "title": "laatste Olympier",
+          "author": "Riordan, Rick ; Noordenbos, Marce [ vert. ]",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij monsters",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1046",
+          "title": "Percy Jackson en de andere helden",
+          "author": "Riordan, Rick",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij monsters",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0387",
+          "title": "ruines van Gorlan",
+          "author": "Flanagan, John",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij monsters",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "GT 4 psychologie en emoties",
+      "books": [
+        {
+          "id": "b036",
+          "title": "Hoe overleef ik mezelf?",
+          "author": "Francine Oomen",
+          "score": 91,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij identiteit",
+            "Veel emotioneel",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b031",
+          "title": "Radeloos",
+          "author": "Carry Slee",
+          "score": 88,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij identiteit",
+            "Veel emotioneel",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b059",
+          "title": "Een weeffout in onze sterren",
+          "author": "John Green",
+          "score": 86,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij identiteit",
+            "Veel emotioneel",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b064",
+          "title": "Eleanor & Park",
+          "author": "Rainbow Rowell",
+          "score": 84,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij identiteit",
+            "Veel emotioneel",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b062",
+          "title": "Honderd uur nacht",
+          "author": "Anna Woltz",
+          "score": 81,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij identiteit",
+            "Veel emotioneel",
+            "Past bij jouw niveau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "Basis 3 zeer weinig leesmotivatie",
+      "books": [
+        {
+          "id": "b036",
+          "title": "Hoe overleef ik mezelf?",
+          "author": "Francine Oomen",
+          "score": 96,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel school",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b046",
+          "title": "Matilda",
+          "author": "Roald Dahl",
+          "score": 95,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel school",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b028",
+          "title": "Spijt!",
+          "author": "Carry Slee",
+          "score": 94,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel school",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b060",
+          "title": "Aan alle jongens van wie ik hield",
+          "author": "Jenny Han",
+          "score": 88,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel school",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b041",
+          "title": "Het leven van een loser: bekijk het maar!",
+          "author": "Jeff Kinney",
+          "score": 85,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "Kader 3 hoge leesmotivatie",
+      "books": [
+        {
+          "id": "excel-Sheet-0344",
+          "title": "Stein Knap en het mysterie van de parallelle universums",
+          "author": "Edge, Christopher [ vert. Lender, Nan ]",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij wetenschap",
+            "Aanwijzingen voor technologie",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b007",
+          "title": "Erebos",
+          "author": "Ursula Poznanski",
+          "score": 64,
+          "mode": "legacy",
+          "reasons": [
+            "Veel technologie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1028",
+          "title": "Upgrade : Rémi 1.0",
+          "author": "Reims, Lara",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij wetenschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0971",
+          "title": "Wolfmaan : moroi, strigoi",
+          "author": "Pescar, Tisa",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij wetenschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1152",
+          "title": "jacht",
+          "author": "Shephard, Megan",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij wetenschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "GT 2 sciencefiction",
+      "books": [
+        {
+          "id": "b001",
+          "title": "Boy 7",
+          "author": "Mirjam Mous",
+          "score": 74,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij sciencefiction",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0490",
+          "title": "Nerds",
+          "author": "Guzman, Emilio ; Domburg, Thijs van",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij sciencefiction",
+            "Aanwijzingen voor sciencefiction",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b009",
+          "title": "De labyrintrenner",
+          "author": "James Dashner",
+          "score": 74,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij sciencefiction",
+            "Veel sciencefiction",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b007",
+          "title": "Erebos",
+          "author": "Ursula Poznanski",
+          "score": 44,
+          "mode": "legacy",
+          "reasons": [
+            "Veel sciencefiction",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b030",
+          "title": "Pijnstillers",
+          "author": "Carry Slee",
+          "score": 27,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "Basis 1 paarden en dieren",
+      "books": [
+        {
+          "id": "b090",
+          "title": "Birk",
+          "author": "Jaap Robben",
+          "score": 80,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij paarden en dieren",
+            "Veel vriendschap",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1080",
+          "title": "Niemands bruid",
+          "author": "Rosoff, Meg",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij paarden en dieren",
+            "Aanwijzingen voor vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b025",
+          "title": "Spinder",
+          "author": "Simon van der Geest",
+          "score": 77,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij paarden en dieren",
+            "Veel vriendschap",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1062",
+          "title": "Kaloeha Dzong",
+          "author": "Rood, Lydia",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij paarden",
+            "Aanwijzingen voor vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0387",
+          "title": "ruines van Gorlan",
+          "author": "Flanagan, John",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij paarden",
+            "Aanwijzingen voor vriendschap",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "Kader 4 misdaad",
+      "books": [
+        {
+          "id": "b057",
+          "title": "Vals",
+          "author": "Mel Wallis de Vries",
+          "score": 95,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel misdaad en mysterie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b098",
+          "title": "We Were Liars  :",
+          "author": "E. Lockhart",
+          "score": 90,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel misdaad en mysterie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b001",
+          "title": "Boy 7",
+          "author": "Mirjam Mous",
+          "score": 83,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel mysterie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0031",
+          "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944",
+          "author": "Arnothy, Christine",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij criminaliteit",
+            "Aanwijzingen voor misdaad en mysterie",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0588",
+          "title": "Skeleton key",
+          "author": "Horowitz, Anthony",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij criminaliteit",
+            "Aanwijzingen voor misdaad en mysterie",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "GT 3 realistische verhalen",
+      "books": [
+        {
+          "id": "b035",
+          "title": "Blauwe plekken",
+          "author": "Anke de Vries",
+          "score": 84,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij familie en school",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0654",
+          "title": "Niet te filmen! : een roman",
+          "author": "Kinsella, Sophie",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij familie en school",
+            "Aanwijzingen voor school",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1321",
+          "title": "Heerestraat & Rozenlaan",
+          "author": "Tongeren, Carlie",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij familie en school",
+            "Aanwijzingen voor school",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0683",
+          "title": "Daar gaan we weer",
+          "author": "Kranendonk, Anke",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij familie en school",
+            "Aanwijzingen voor school",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1329",
+          "title": "Su-su-superster",
+          "author": "Vaarmeijer, Marcel",
+          "score": 80,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij familie en school",
+            "Aanwijzingen voor school",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "Basis 4 kort en eenvoudig",
+      "books": [
+        {
+          "id": "b041",
+          "title": "Het leven van een loser: bekijk het maar!",
+          "author": "Jeff Kinney",
+          "score": 92,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel humor",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b049",
+          "title": "Sjakie en de chocoladefabriek",
+          "author": "Roald Dahl",
+          "score": 90,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Veel humor",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b060",
+          "title": "Aan alle jongens van wie ik hield",
+          "author": "Jenny Han",
+          "score": 80,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1479",
+          "title": "Vriendinnen door dik en dun",
+          "author": "Wilson, Jacqueline",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij vriendschap",
+            "Aanwijzingen voor humor",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "b097",
+          "title": "Buitenspel",
+          "author": "Margje Woodrow",
+          "score": 68,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij vriendschap",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "Kader 3 spannend zonder horror",
+      "books": [
+        {
+          "id": "b003",
+          "title": "2C",
+          "author": "Mirjam Mous",
+          "score": 98,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel spanning",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b057",
+          "title": "Vals",
+          "author": "Mel Wallis de Vries",
+          "score": 96,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel spanning",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b098",
+          "title": "We Were Liars  :",
+          "author": "E. Lockhart",
+          "score": 89,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij criminaliteit",
+            "Veel spanning",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b097",
+          "title": "Buitenspel",
+          "author": "Margje Woodrow",
+          "score": 63,
+          "mode": "legacy",
+          "reasons": [
+            "Veel spanning",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "b084",
+          "title": "De dievenbende van Scipio",
+          "author": "Cornelia Funke",
+          "score": 61,
+          "mode": "legacy",
+          "reasons": [
+            "Veel spanning",
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "GT 4 complexe verhalen",
+      "books": [
+        {
+          "id": "b014",
+          "title": "Kinderen van Moeder Aarde",
+          "author": "Thea Beckman",
+          "score": 97,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij geschiedenis",
+            "Veel psychologie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b019",
+          "title": "De jongen in de gestreepte pyjama",
+          "author": "John Boyne",
+          "score": 97,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij geschiedenis",
+            "Veel psychologie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "b022",
+          "title": "De aanslag",
+          "author": "Harry Mulisch",
+          "score": 97,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij geschiedenis",
+            "Veel psychologie",
+            "Past bij jouw niveau"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0071",
+          "title": "Hasse Simonsdochter",
+          "author": "Beckman, Thea",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij geschiedenis",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0031",
+          "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944",
+          "author": "Arnothy, Christine",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij geschiedenis",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "Kader 2 social media",
+      "books": [
+        {
+          "id": "excel-Sheet-0145",
+          "title": "Watervrees",
+          "author": "Bracke, Dirk",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij social media en influencers",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-1191",
+          "title": "#Sweet sixteen",
+          "author": "Slegers, Marlies",
+          "score": 70,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij social media en influencers",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0827",
+          "title": "Kill the boy band : hoe dun is de scheidslijn tussen fan en freak?",
+          "author": "Moldavsky, Goldy",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij social media",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0212",
+          "title": "Selfie",
+          "author": "Cazemier, Caja",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij social media",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        },
+        {
+          "id": "excel-Sheet-0787",
+          "title": "Moordnacht",
+          "author": "Meijer, Cis",
+          "score": 60,
+          "mode": "evidence",
+          "reasons": [
+            "Bronbeschrijving sluit aan bij social media",
+            "Inschatting op basis van bronbeschrijving; leesniveau onbekend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "name": "Basis 3 zonder interesses",
+      "books": [
+        {
+          "id": "b097",
+          "title": "Buitenspel",
+          "author": "Margje Woodrow",
+          "score": 96,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "b003",
+          "title": "2C",
+          "author": "Mirjam Mous",
+          "score": 94,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "b041",
+          "title": "Het leven van een loser: bekijk het maar!",
+          "author": "Jeff Kinney",
+          "score": 93,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "b027",
+          "title": "Afblijven  ; filmeditie",
+          "author": "Carry Slee",
+          "score": 93,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        },
+        {
+          "id": "b024",
+          "title": "Achtste-groepers huilen niet",
+          "author": "Jacques Vriens",
+          "score": 94,
+          "mode": "legacy",
+          "reasons": [
+            "Past bij jouw niveau",
+            "Toegankelijk te lezen"
+          ]
+        }
+      ]
+    }
+  ],
+  "frequency": {
+    "b097": 5,
+    "b024": 3,
+    "excel-Sheet-0492": 2,
+    "excel-Sheet-1321": 3,
+    "excel-Sheet-0630": 1,
+    "b007": 3,
+    "b002": 1,
+    "excel-Sheet-0333": 1,
+    "b041": 4,
+    "excel-Sheet-0275": 1,
+    "excel-Sheet-0031": 3,
+    "excel-Sheet-0219": 1,
+    "excel-Sheet-0454": 1,
+    "excel-Sheet-0092": 1,
+    "excel-Sheet-0372": 1,
+    "excel-Sheet-0363": 1,
+    "excel-Sheet-1152": 2,
+    "excel-Sheet-0775": 1,
+    "excel-Sheet-1080": 2,
+    "excel-Sheet-0642": 1,
+    "b036": 3,
+    "excel-Sheet-1102": 1,
+    "excel-Sheet-1035": 1,
+    "excel-Sheet-0819": 1,
+    "excel-Sheet-0293": 1,
+    "b066": 1,
+    "excel-Sheet-0432": 1,
+    "excel-Sheet-1464": 1,
+    "excel-Sheet-1106": 1,
+    "b073": 1,
+    "excel-Sheet-0557": 1,
+    "excel-Sheet-0315": 1,
+    "excel-Sheet-1138": 1,
+    "excel-Sheet-1053": 1,
+    "excel-Sheet-1046": 1,
+    "excel-Sheet-0387": 2,
+    "b031": 1,
+    "b059": 1,
+    "b064": 1,
+    "b062": 1,
+    "b046": 1,
+    "b028": 1,
+    "b060": 2,
+    "excel-Sheet-0344": 1,
+    "excel-Sheet-1028": 1,
+    "excel-Sheet-0971": 1,
+    "b001": 2,
+    "excel-Sheet-0490": 1,
+    "b009": 1,
+    "b030": 1,
+    "b090": 1,
+    "b025": 1,
+    "excel-Sheet-1062": 1,
+    "b057": 2,
+    "b098": 2,
+    "excel-Sheet-0588": 1,
+    "b035": 1,
+    "excel-Sheet-0654": 1,
+    "excel-Sheet-0683": 1,
+    "excel-Sheet-1329": 1,
+    "b049": 1,
+    "excel-Sheet-1479": 1,
+    "b003": 2,
+    "b084": 1,
+    "b014": 1,
+    "b019": 1,
+    "b022": 1,
+    "excel-Sheet-0071": 1,
+    "excel-Sheet-0145": 1,
+    "excel-Sheet-1191": 1,
+    "excel-Sheet-0827": 1,
+    "excel-Sheet-0212": 1,
+    "excel-Sheet-0787": 1,
+    "b027": 1
+  }
+}
