@@ -17,6 +17,19 @@ class ExcelImportTests(unittest.TestCase):
         self.assertEqual(len({r["id"] for r in catalog["records"]}), 1529)
         self.assertEqual(catalog["records"][0]["source"]["values"]["Auteur(s)"], "50 cent")
 
+    def test_append_preserves_ids_and_reordering_fails_closed(self):
+        import copy
+        before=module.build_catalog()
+        after=copy.deepcopy(before)
+        extra=copy.deepcopy(after['records'][-1]);extra['id']='excel-Sheet-9999'
+        after['records'].append(extra)
+        module.validate_update(before,after)
+        after['records'][0]['source']['values']['Auteur(s)']='Gewijzigd'
+        with self.assertRaisesRegex(ValueError, 'ID-migratie'):
+            module.validate_update(before,after)
+        with self.assertRaises(ValueError):
+            module.validate_update(before,{'records':before['records'][1:]})
+
     def test_no_invented_metadata_or_school_level_mapping(self):
         records = module.build_catalog()["records"]
         self.assertEqual(sum(r["catalogLevel"] is None for r in records), 4)

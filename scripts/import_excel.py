@@ -44,7 +44,20 @@ def build_catalog(source=SOURCE):
             "recordCount": len(records), "records": records}
 
 
+def validate_update(previous, current):
+    """Appending is safe; moved/edited/deleted rows need an explicit migration."""
+    rows = {r['id']: r for r in current['records']}
+    for old in previous['records']:
+        new = rows.get(old['id'])
+        if new is None or new['source']['values'] != old['source']['values']:
+            raise ValueError(f"Bestaande bronrij gewijzigd/verplaatst/verwijderd: {old['id']}. Maak een expliciete ID-migratie; geen automatische overschrijving.")
+
+
 if __name__ == "__main__":
     catalog = build_catalog()
-    OUTPUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if OUTPUT.exists():
+        validate_update(json.loads(OUTPUT.read_text(encoding='utf-8')), catalog)
+    temporary = OUTPUT.with_suffix('.tmp')
+    temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUTPUT)
     print(f"Imported {catalog['recordCount']} source rows into {OUTPUT}")

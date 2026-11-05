@@ -95,6 +95,38 @@ window.bookRepository = {
     this.status.verifiedCount = verified.length;
     this.status.onlineMatchedCount = snapshot.records.filter((r) => r.sources?.length).length;
     this.status.onlineReadyCount = snapshot.records.filter((r) => r.recommendationReady).length;
+    const assessmentResponse = await fetch("data/book-assessments.json");
+    if (!assessmentResponse.ok) throw new Error("De bronbeoordelingen konden niet worden geladen");
+    const assessments = await assessmentResponse.json();
+    if(assessments.schemaVersion !== 2 || assessments.sourceSha256 !== catalog.sourceSha256 || !assessments.records)
+      throw new Error("Ongeldige bronbeoordelingen");
+    const reviewResponse=await fetch('data/book-reviews.json');
+    if(!reviewResponse.ok)throw new Error('De handmatige beoordelingen konden niet worden geladen');
+    const reviews=await reviewResponse.json();
+    if(reviews.schemaVersion!==2||reviews.sourceSha256!==catalog.sourceSha256||!reviews.records)throw new Error('Ongeldige handmatige beoordelingen');
+    const availabilityResponse=await fetch('data/availability-observations.json');
+    if(!availabilityResponse.ok)throw new Error('Beschikbaarheidswaarnemingen niet beschikbaar');
+    const availability=await availabilityResponse.json();
+    if(availability.schemaVersion!==2||availability.sourceSha256!==catalog.sourceSha256)throw new Error('Ongeldige beschikbaarheidswaarnemingen');
+    const normalizeBooks = () => {
+      const observationsByWork=new Map();
+      const models=books.map(book=>{
+        const sourceId=assessments.legacyLinks?.[book.id]||book.excelSources?.[0]?.id||book.id;
+        const normalized=bookProfile.applyReview(bookProfile.normalize(book,assessments.records[sourceId]||null),reviews.records[book.id]||reviews.records[sourceId]);
+        const observation=availability.records[book.id]||availability.records[sourceId];
+        if(observation){
+          const previous=observationsByWork.get(normalized.bookProfile.workKey);
+          if(!previous||Date.parse(observation.checkedAt)>Date.parse(previous.checkedAt))observationsByWork.set(normalized.bookProfile.workKey,observation);
+        }
+        return normalized;
+      });
+      return models.map(book=>{
+        const normalized=bookProfile.applyAvailability(book,observationsByWork.get(book.bookProfile.workKey));
+        const errors=bookProfile.validate(normalized.bookProfile);
+        if(errors.length)throw new Error('Ongeldig boekprofiel: '+book.id+': '+errors.join(', '));
+        return normalized;
+      });
+    };
     // The app never replaces a missing/rejected catalog cover with an unrelated
     // live search result. Cover absence must not make the quiz unavailable.
     books.forEach((book) => { book.coverCatalogChecked = true; });
@@ -106,11 +138,11 @@ window.bookRepository = {
       coverCatalog = await coverResponse.json();
     } catch {
       this.status.coverCatalogState = "unavailable";
-      return books;
+      return normalizeBooks();
     }
     if (coverCatalog.schemaVersion !== 1 || coverCatalog.sourceSha256 !== catalog.sourceSha256 ||
         !coverCatalog.records || typeof coverCatalog.records !== "object" || Array.isArray(coverCatalog.records))
-      { this.status.coverCatalogState = "invalid"; return books; }
+      { this.status.coverCatalogState = "invalid"; return normalizeBooks(); }
     this.status.coverCatalogState = "available";
     const identity = (b) => normalize(b.title.replace(/^(de|het|een)\s+/i, "")) + "|" + normalize(b.author.split(";")[0]).split(/\s+/).sort().join(" ");
     for (const book of books) {
@@ -128,7 +160,7 @@ window.bookRepository = {
       }
     }
     this.status.localCoverCount = books.filter((b) => b.catalogCover).length;
-    return books;
+    return normalizeBooks();
   },
   async getVerifiedBooks() {
     const snapshot = window.AURA_CATALOG;

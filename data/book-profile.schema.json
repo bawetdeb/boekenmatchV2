@@ -1,0 +1,953 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book-profile.schema.json",
+  "title": "BoekenMatch source-aware book profile",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "workKey",
+    "referenceDate",
+    "bibliographic",
+    "audience",
+    "reading",
+    "content",
+    "conflicts",
+    "legacyClaims"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "id": {
+      "type": "string"
+    },
+    "workKey": {
+      "type": "string"
+    },
+    "referenceDate": {
+      "type": "string"
+    },
+    "bibliographic": {
+      "type": "object",
+      "required": [
+        "title",
+        "author",
+        "isbn",
+        "publisher",
+        "publicationYear",
+        "firstPublicationYear",
+        "pages",
+        "language",
+        "genre",
+        "subgenres",
+        "summary",
+        "teaser",
+        "cover",
+        "availability",
+        "auraId",
+        "auraUrl",
+        "location"
+      ],
+      "properties": {
+        "title": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "author": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "isbn": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "publisher": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "publicationYear": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1450
+                }
+              }
+            }
+          ]
+        },
+        "firstPublicationYear": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1450
+                }
+              }
+            }
+          ]
+        },
+        "pages": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "language": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "genre": {
+          "$ref": "#/$defs/cell"
+        },
+        "subgenres": {
+          "$ref": "#/$defs/cell"
+        },
+        "summary": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "teaser": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "cover": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "availability": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "auraId": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "auraUrl": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "audience": {
+      "type": "object",
+      "required": [
+        "schoolLevels",
+        "schoolYears",
+        "ageMin",
+        "ageMax",
+        "experienceAgeMin",
+        "experienceAgeMax"
+      ],
+      "properties": {
+        "schoolLevels": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "enum": [
+                      "basis",
+                      "kader",
+                      "gt"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "schoolYears": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "enum": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ageMin": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "ageMax": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "experienceAgeMin": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "experienceAgeMax": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "reading": {
+      "type": "object",
+      "required": [
+        "difficulty",
+        "chapterLength",
+        "sentenceComplexity",
+        "vocabularyComplexity",
+        "perspectiveCount",
+        "speed",
+        "eventComplexity",
+        "shortSentences",
+        "accessibleVocabulary",
+        "shortChapters",
+        "clearStoryline",
+        "fastStart",
+        "briskPace",
+        "lowMotivationSuitability"
+      ],
+      "properties": {
+        "difficulty": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "chapterLength": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "sentenceComplexity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "vocabularyComplexity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "perspectiveCount": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "speed": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "eventComplexity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "shortSentences": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "accessibleVocabulary": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "shortChapters": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "clearStoryline": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "fastStart": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "briskPace": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "lowMotivationSuitability": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "interests",
+        "storyTags",
+        "themes",
+        "realismFantasy",
+        "sensitiveTopics",
+        "sensitiveTopicsComplete"
+      ],
+      "properties": {
+        "interests": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/cell"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "main",
+                      "supporting",
+                      "absent",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "storyTags": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/cell"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "main",
+                      "supporting",
+                      "absent",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "themes": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/cell"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "realismFantasy": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          ]
+        },
+        "sensitiveTopics": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "sensitiveTopicsComplete": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/cell"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "legacyClaims": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "cell": {
+      "type": "object",
+      "required": [
+        "value",
+        "status",
+        "confidence",
+        "checkedAt",
+        "evidence"
+      ],
+      "properties": {
+        "value": {},
+        "status": {
+          "enum": [
+            "unknown",
+            "fact",
+            "supported",
+            "provisional",
+            "reviewed"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "unknown",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "sourceUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourcePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "unknown"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
