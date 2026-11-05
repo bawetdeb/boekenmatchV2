@@ -7,7 +7,7 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')
 const c = {structuredClone, URL, fetch: async (file) => ({ok: true, json: async () => read(file)})};
 c.window = c;
 vm.createContext(c);
-for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
+for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 'js/bookProfile.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), c);
 (async () => {
   const manifest = read('data/cover-catalog.json');
@@ -29,8 +29,8 @@ for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 
     visuallyApprovedWorks: review.approved.length,
     visuallyRejectedSourceImages: review.rejected.length,
     editionNote: 'Covers are attached to matched title/author catalog records; the physical Excel edition remains unverified. Open Library covers are illustrative.',
-    profiles: old.profiles.map((profile) => ({profile: profile.profile,
+    historicalProfiles: old.profiles.map((profile) => ({profile: profile.profile,
       books: profile.topFive.map((entry) => {const b = books.find((book) => book.id === entry.id); return {id: entry.id, title: entry.title, localCover: b?.catalogCover?.url || null};})}))};
-  fs.writeFileSync(path.join(root, 'data/cover-report.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, 'data/quality/cover-summary.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 })().catch((error) => {console.error(error); process.exitCode = 1;});

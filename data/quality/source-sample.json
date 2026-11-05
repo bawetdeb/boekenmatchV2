@@ -1,0 +1,114 @@
+{
+  "sampleType": "Gerichte ontwikkelaarssteekproef, geen onafhankelijke onderwijsvalidatie",
+  "count": 12,
+  "items": [
+    {
+      "id": "excel-Sheet-0114",
+      "title": "Groener gras",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Groener+gras",
+      "sourceCheckedAt": "2026-10-22T09:33:29.024333+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Voetbal als expliciet catalogusthema; leeftijdsadvies 12 is bronadvies, geen schoolniveau."
+    },
+    {
+      "id": "excel-Sheet-1000",
+      "title": "Erebos",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Erebos",
+      "sourceCheckedAt": "2026-10-22T09:42:07.072948+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Game in de beschrijving, computers als catalogusthema; games blijft voorzichtig bijonderwerp ondanks vermoedelijk centrale rol. Geen leesclaim."
+    },
+    {
+      "id": "excel-Sheet-0028",
+      "title": "School voor dieven",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=School+voor+dieven",
+      "sourceCheckedAt": "2026-10-22T09:32:11.189330+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Detectiveroman ondersteunt misdaad; school komt voor maar is geen bewijs van schoolniveau. Vanaf 9 zegt niets over vmbo-beleving."
+    },
+    {
+      "id": "excel-Sheet-0642",
+      "title": "Blikvanger",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Blikvanger",
+      "sourceCheckedAt": "2026-10-22T09:38:33.698797+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Gamer als karakterkenmerk krijgt slechts bijrol; dieren en vriendschap staan in het catalogusthema. Geen aanname dat dit vooral over games gaat."
+    },
+    {
+      "id": "excel-Sheet-0674",
+      "title": "Macho's en mietjes",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Macho%27s+en+mietjes",
+      "sourceCheckedAt": "2026-10-22T09:38:54.055700+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Voetbal is herhaald en plotbepalend, maar de hoofdpersoon houdt er juist niet van. Het label beschrijft onderwerp, geen positieve houding; docent moet aantrekkelijkheid beoordelen."
+    },
+    {
+      "id": "excel-Sheet-0744",
+      "title": "Ik ben Nummer Vier",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Ik+ben+Nummer+Vier",
+      "sourceCheckedAt": "2026-10-22T09:39:35.067648+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Alien/andere planeet onderbouwt SF; niet alleen de brede SF-kast. Recente onbeschikbaarheid verhindert momenteel aanbeveling."
+    },
+    {
+      "id": "excel-Sheet-0212",
+      "title": "Selfie",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Selfie",
+      "sourceCheckedAt": "2026-10-22T09:34:26.258187+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Social media is herhaald in de bron. Vriendschapsverzoek werd ten onrechte vriendschap: regel gecorrigeerd en regressietest toegevoegd."
+    },
+    {
+      "id": "excel-Sheet-0660",
+      "title": "Droomtuin",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Droomtuin",
+      "sourceCheckedAt": "2026-10-22T09:38:44.965790+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Liefde alleen expliciet catalogusthema, korte beschrijving over ziekte. Classificatie blijft broninschatting; werkelijke aantrekkelijkheid en emotionele belasting niet bewezen."
+    },
+    {
+      "id": "excel-Sheet-0647",
+      "title": "Allemaal beestjes",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Allemaal+beestjes",
+      "sourceCheckedAt": "2026-10-22T09:38:36.228942+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Dieren/vriendschap zijn expliciet thema. Korte verhalen bewijzen geen geschiktheid voor jonge of zwakke lezers; geen difficulty toegewezen."
+    },
+    {
+      "id": "excel-Sheet-0031",
+      "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Ik+ben+15+jaar+en+wil+niet+sterven.+Het+beleg+van+Budapest+door+de+Russen+in+1944",
+      "sourceCheckedAt": "2026-10-22T09:32:12.768613+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Oorlog klopt met catalogusthema. Detectives uit een passage over andere boeken van auteur verwijderd uit classificatie; regressietest toegevoegd."
+    },
+    {
+      "id": "excel-Sheet-0262",
+      "title": "Een : twee levens, twee zussen, één keuze",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Een+%3A+twee+levens%2C+twee+zussen%2C+%C3%A9%C3%A9n+keuze",
+      "sourceCheckedAt": "2026-10-22T09:34:56.043976+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Poëtische korte zinnen zijn letterlijk genoemd. Dat bewijst geen eenvoudige woorden of eenvoudige verhaallijn; difficulty blijft onbekend."
+    },
+    {
+      "id": "excel-Sheet-0016",
+      "title": "Duister",
+      "sourceUrl": "https://bogerman.auralibrary.nl/auraiczoekenx.aspx?field=title&zoekterm=Duister",
+      "sourceCheckedAt": "2026-10-22T09:32:03.779167+00:00",
+      "sourceReviewDate": "2026-11-05",
+      "scope": "Controle van opgeslagen bronpassages en de nieuwe classificatie; geen volledige boeklezing of verse bronophaling",
+      "assessment": "Korte hoofdstukken letterlijk genoemd, daarnaast bijna hamerende stijl. Geen automatische omzetting naar laag leesniveau of lage intensiteit."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ const enriched = read('data/enriched-catalog.json');
 const c = { structuredClone, URL, fetch: async (file) => ({ ok: true, json: async () => read(file) }) };
 c.window = c;
 vm.createContext(c);
-for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
+for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 'js/bookProfile.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), c);
 
 (async () => {
@@ -46,7 +46,7 @@ for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 
     assert.ok([...top, ...onlineTop].every((b) => Number.isFinite(b.matchScore)));
     assert.ok(onlineTop.every((b) => b.levels === null && b.available === null));
     return { profile: profile.name, eligibleOnlineBooks: onlineBooks.filter((b) => c.matchingEngine.eligible(b, profile)).length,
-      topFive: top.map((b) => ({ id: b.id, title: b.title, source: b.catalogSource, scoreKind: b.matchMode === 'evidence' ? 'evidence-ranking-no-percentage' : 'legacy-editorial-percentage' })),
+      topFive: top.map((b) => ({ id: b.id, title: b.title, source: b.catalogSource, scoreKind: b.scoreKind })),
       onlineOnlyTopFive: onlineTop.map((b) => ({ id: b.id, title: b.title })) };
   });
   assert.equal(new Set(outcomes.map((r) => r.onlineOnlyTopFive.map((b) => b.id).join('|'))).size, 5);
@@ -70,6 +70,6 @@ for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/questions.js', 
     recordsWithConflicts: count((r) => r.conflicts.length > 0),
     profiles: outcomes,
   };
-  fs.writeFileSync(path.join(root, 'data/enrichment-report.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, 'data/quality/catalog-summary.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ ...report, profiles: outcomes.map((o) => ({ profile: o.profile, eligibleOnlineBooks: o.eligibleOnlineBooks, topFive: o.topFive.map((b) => b.title) })) }, null, 2));
 })().catch((error) => { console.error(error); process.exitCode = 1; });

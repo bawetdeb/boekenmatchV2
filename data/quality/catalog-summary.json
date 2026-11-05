@@ -1,0 +1,324 @@
+{
+  "sourceSha256": "1eee2053d104ac6e9362732e5e17f3b3893fb2186306ad58b0eb3dac79f0b167",
+  "ruleVersion": "evidence-tags-v5",
+  "sourceRecordCount": 1529,
+  "processed": 1529,
+  "fullyEnriched": 0,
+  "partiallyEnriched": 1435,
+  "notEnriched": 94,
+  "definitionFull": "Verified Excel edition plus ISBN, pages, description, language and supported reading/content assessments. No edition can be identified from title/author alone.",
+  "definitionPartial": "At least one additional source fact or supported assessment; other dimensions remain unknown.",
+  "matchedSourceRecords": 1494,
+  "onlineRecommendationReadyRows": 1108,
+  "recommendableExcelRowsIncludingLegacy": 923,
+  "recommendableUniqueBooksIncludingLegacy": 925,
+  "combinedDatabaseRecords": 1550,
+  "editionVerified": 0,
+  "factCoverage": {
+    "summary": 1398,
+    "subjects": 1318,
+    "language": 220,
+    "isbn": 0,
+    "pages": 0,
+    "coverUrl": 0,
+    "available": 0,
+    "auraId": 0
+  },
+  "providers": {
+    "Bogerman Aura": 1485,
+    "Open Library": 9
+  },
+  "recordsWithConflicts": 0,
+  "profiles": [
+    {
+      "profile": "Basis / voetbal / spanning / weinig motivatie",
+      "eligibleOnlineBooks": 193,
+      "topFive": [
+        {
+          "id": "excel-Sheet-0114",
+          "title": "Groener gras",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0708",
+          "title": "Hotel de grote L.",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0125",
+          "title": "Schaduwspits",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0674",
+          "title": "Macho's en mietjes",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0319",
+          "title": "Aan de bal",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        }
+      ],
+      "onlineOnlyTopFive": [
+        {
+          "id": "excel-Sheet-0114",
+          "title": "Groener gras"
+        },
+        {
+          "id": "excel-Sheet-0708",
+          "title": "Hotel de grote L."
+        },
+        {
+          "id": "excel-Sheet-0125",
+          "title": "Schaduwspits"
+        },
+        {
+          "id": "excel-Sheet-0674",
+          "title": "Macho's en mietjes"
+        },
+        {
+          "id": "excel-Sheet-0319",
+          "title": "Aan de bal"
+        }
+      ]
+    },
+    {
+      "profile": "Kader / games / mysterie",
+      "eligibleOnlineBooks": 43,
+      "topFive": [
+        {
+          "id": "b007",
+          "title": "Erebos",
+          "source": "aura",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0333",
+          "title": "Superhelden2.nl",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0004",
+          "title": "spel der oneindige raadselen",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0363",
+          "title": "Vervloekingen",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0028",
+          "title": "School voor dieven",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        }
+      ],
+      "onlineOnlyTopFive": [
+        {
+          "id": "excel-Sheet-0333",
+          "title": "Superhelden2.nl"
+        },
+        {
+          "id": "excel-Sheet-0004",
+          "title": "spel der oneindige raadselen"
+        },
+        {
+          "id": "excel-Sheet-0363",
+          "title": "Vervloekingen"
+        },
+        {
+          "id": "excel-Sheet-0028",
+          "title": "School voor dieven"
+        },
+        {
+          "id": "excel-Sheet-0216",
+          "title": "Vamp"
+        }
+      ]
+    },
+    {
+      "profile": "GT / oorlog / geschiedenis",
+      "eligibleOnlineBooks": 175,
+      "topFive": [
+        {
+          "id": "excel-Sheet-0031",
+          "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-1416",
+          "title": "rode handschoen",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0219",
+          "title": "Familiegeheim",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0182",
+          "title": "Voetballen of vechten?",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0284",
+          "title": "Marie codenaam: Jeanne",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        }
+      ],
+      "onlineOnlyTopFive": [
+        {
+          "id": "excel-Sheet-0031",
+          "title": "Ik ben 15 jaar en wil niet sterven. Het beleg van Budapest door de Russen in 1944"
+        },
+        {
+          "id": "excel-Sheet-1416",
+          "title": "rode handschoen"
+        },
+        {
+          "id": "excel-Sheet-0219",
+          "title": "Familiegeheim"
+        },
+        {
+          "id": "excel-Sheet-0182",
+          "title": "Voetballen of vechten?"
+        },
+        {
+          "id": "excel-Sheet-0284",
+          "title": "Marie codenaam: Jeanne"
+        }
+      ]
+    },
+    {
+      "profile": "Kader / liefde / school",
+      "eligibleOnlineBooks": 175,
+      "topFive": [
+        {
+          "id": "excel-Sheet-0703",
+          "title": "Ik had je zo lief",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-1525",
+          "title": "Vergeten waarom ik van je hou",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0811",
+          "title": "Twilight",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0819",
+          "title": "Schaduw van de tijd",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0943",
+          "title": "Hoe overleef ik mijn vriendje? (en hij mij!)",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        }
+      ],
+      "onlineOnlyTopFive": [
+        {
+          "id": "excel-Sheet-0703",
+          "title": "Ik had je zo lief"
+        },
+        {
+          "id": "excel-Sheet-1525",
+          "title": "Vergeten waarom ik van je hou"
+        },
+        {
+          "id": "excel-Sheet-0811",
+          "title": "Twilight"
+        },
+        {
+          "id": "excel-Sheet-0819",
+          "title": "Schaduw van de tijd"
+        },
+        {
+          "id": "excel-Sheet-0943",
+          "title": "Hoe overleef ik mijn vriendje? (en hij mij!)"
+        }
+      ]
+    },
+    {
+      "profile": "Basis / humor / weinig motivatie",
+      "eligibleOnlineBooks": 50,
+      "topFive": [
+        {
+          "id": "excel-Sheet-0150",
+          "title": "derde zomer van de spijkerbroek",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-1479",
+          "title": "Vriendinnen door dik en dun",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0294",
+          "title": "Selfie",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-1062",
+          "title": "Kaloeha Dzong",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        },
+        {
+          "id": "excel-Sheet-0252",
+          "title": "MZZL meiden BFF",
+          "source": "excel",
+          "scoreKind": "uniform-evidence"
+        }
+      ],
+      "onlineOnlyTopFive": [
+        {
+          "id": "excel-Sheet-0150",
+          "title": "derde zomer van de spijkerbroek"
+        },
+        {
+          "id": "excel-Sheet-1479",
+          "title": "Vriendinnen door dik en dun"
+        },
+        {
+          "id": "excel-Sheet-1062",
+          "title": "Kaloeha Dzong"
+        },
+        {
+          "id": "excel-Sheet-0252",
+          "title": "MZZL meiden BFF"
+        },
+        {
+          "id": "excel-Sheet-0272",
+          "title": "Echte helden zwijgen niet"
+        }
+      ]
+    }
+  ]
+}

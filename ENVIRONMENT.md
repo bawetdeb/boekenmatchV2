@@ -1,3 +1,14 @@
+# Actuele uitbreiding op een aparte branch
+
+De versie met uniforme bronprofielen wordt ontwikkeld op
+`improve/reliable-book-profiles`; main blijft ongewijzigd.
+De installatie en server hieronder blijven bruikbaar. Installeer opnieuw met
+`pip install -r requirements-dev.txt` voor de aanvullende JSON Schema-controle.
+De actuele matchlogica, tellingen en testuitslagen staan in README.md en
+IMPLEMENTATIE_OVERZICHT.md. De oude tellingen verderop zijn historische
+momentopnamen. Er is nu ook een beperkte openbare beschikbaarheidscontrole
+uitgevoerd; dat is geen live koppeling van de volledige database.
+
 # BoekenMatchV2: overname en ontwikkeling
 
 De doelrepository was vooraf leeg (alleen de lege initialisatiecommit).

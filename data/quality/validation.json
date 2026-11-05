@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-05",
+  "environment": "Node v24.19.0; Python 3.12; Playwright 1.62.0; systeem-Chromium",
+  "checks": [
+    {"command": "node --test tests/*.test.cjs", "result": "passed", "count": 41},
+    {"command": "/workspace/boekenmatch-tools/bin/python -m unittest discover -s tests -p 'test_*.py'", "result": "passed", "count": 30},
+    {"command": "/workspace/boekenmatch-tools/bin/python scripts/validate_profile_schema.py", "result": "passed", "count": 1550},
+    {"command": "/workspace/boekenmatch-tools/bin/python tests/browser.test.py", "result": "passed", "scope": "Quiz, limieten, modal, lokale feedback, andere tips, broninformatie, responsiviteit en kwaliteitsweergave; externe HTTPS geblokkeerd"},
+    {"command": "/workspace/boekenmatch-tools/bin/python tests/covers.browser.test.py", "result": "passed", "scope": "Echte lokale omslagen, varianten, bronvermelding en editievoorbehoud"},
+    {"command": "/workspace/boekenmatch-tools/bin/python tests/preferences.browser.test.py", "result": "passed", "scope": "Optionele filters, onbekend versus nul, geen interesses, Pages-subpad en kwaliteitsweergave"},
+    {"command": "node scripts/catalog_report.cjs; node scripts/cover_report.cjs", "result": "passed", "scope": "Aanvullende samenvattingen onder data/quality; oorspronkelijke rapporten behouden"}
+  ],
+  "learnerProfileCount": 20,
+  "sourcePassageSample": 12,
+  "originalSourcesAndCoversUnchanged": true,
+  "limitations": ["Geen onafhankelijke docentvalidatie van schoolniveau of belevingsniveau", "Geen verse controle van alle online beschrijvingen", "Geen publicatie of wijziging op main", "Pages-subpad lokaal getest; nieuwe branch nog niet als live Pages gepubliceerd"]
+}
