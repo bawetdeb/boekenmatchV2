@@ -62,7 +62,7 @@
     {
       key: "level",
       title: "Welk niveau doe je?",
-      hint: "We zoeken boeken die bij je passen. Je hoeft geen leesexpert te zijn.",
+      hint: "Niet ieder boek is op schoolniveau beoordeeld. Dat melden we bij de tip.",
       options: [
         ["basis", "Basis"],
         ["kader", "Kader"],
@@ -124,7 +124,7 @@
     {
       key: "themes",
       title: "Stel jouw verhaal samen",
-      hint: "0 = liever niet · 5 = heel veel. Lage scores tellen ook mee.",
+      hint: "0 = liever niet · 5 = heel veel. Laat ‘geen voorkeur’ staan als je het niet weet. Hoeveelheid telt alleen mee als daar brongegevens over zijn.",
       type: "sliders",
     },
   ];

@@ -9,6 +9,7 @@ function context() {
   for (const f of [
     "data/books.js",
     "data/aura-catalog.js",
+    "js/bookProfile.js",
     "js/bookRepository.js",
     "js/diversification.js",
     "js/matchingEngine.js",
@@ -16,7 +17,7 @@ function context() {
     vm.runInContext(fs.readFileSync(f, "utf8"), c);
   return c;
 }
-test("recommendations use confirmed school members and exclude unavailable copies", async () => {
+test("historical school membership is preserved without promoting illustrative metadata", async () => {
   const c = context(),
     books = await c.bookRepository.getBooks();
   assert.equal(c.bookRepository.status.source, "aura");
@@ -43,12 +44,8 @@ test("recommendations use confirmed school members and exclude unavailable copie
     avoidTopics: [],
   };
   const matches = c.matchingEngine.recommend(books, profile);
-  assert.equal(matches.length, 5);
-  assert.ok(
-    matches.every(
-      (b) => b.available && books.some((x) => x.auraId === b.auraId),
-    ),
-  );
+  // Historical membership alone does not verify reading or content claims.
+  assert.equal(matches.length, 0);
 });
 test("missing ISBN, availability, location or deep link is not invented", async () => {
   const c = context();

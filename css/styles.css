@@ -924,3 +924,14 @@ h1 em {
 .cover-variants button { padding: 4px; margin: 4px; border: 2px solid transparent; border-radius: 6px; background: #f3f1f8; }
 .cover-variants button[aria-pressed="true"] { border-color: #77459c; }
 .modal-content .cover-variants img { width: 48px; height: 72px; object-fit: contain; position: static; border-radius: 2px; }
+.extra-preferences { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+.extra-preferences summary { cursor: pointer; font-weight: 700; }
+.extra-preferences label { display: block; margin: 12px 0; }
+.extra-preferences select { display: block; width: 100%; padding: 10px; margin-top: 6px; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.slider .neutral-theme { grid-column: 1 / -1; font-size: 13px; font-weight: normal; }
+.data-confidence { font-size: 12px; color: #56556b; }
+.suitability-warnings { padding: 12px 20px; background: #faf5e9; border-radius: 10px; }
+.quality { max-width: 950px; margin: 2rem auto; padding: 1.25rem; }
+.table-scroll { overflow-x: auto; }
+.quality table { border-collapse: collapse; width: 100%; text-align: left; }
+.quality th, .quality td { padding: .5rem; border-bottom: 1px solid #ddd; overflow-wrap: anywhere; }

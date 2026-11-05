@@ -1,37 +1,18 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const vm = require('node:vm');
-const fs = require('node:fs');
-const c = {}; c.window = c; vm.createContext(c);
-for (const file of ['js/diversification.js', 'js/matchingEngine.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), c);
-const book = { id: 'partial-1', title: 'Bronboek', author: 'Auteur', matchMode: 'evidence',
-  recommendationReady: true, interests: ['voetbal'], storyTags: ['sport'], themes: {},
-  levels: null, sensitiveTopics: null, available: null, language: null,
-  readingDifficulty: null, pages: null, readingSpeed: null };
-const profile = { level: 'basis', interests: ['voetbal'], primaryInterest: 'voetbal',
-  storyPreferences: ['sport'], themes: { spanning: 5, humor: 0 }, avoidTopics: [],
-  readingDifficulty: 1, readingMotivation: 1, maxPages: 150, schoolYear: 1 };
-test('unknown levels, intensity, reading difficulty and pages never become zero or a percentage', () => {
-  assert.equal(c.matchingEngine.eligible(book, profile), true);
-  const score = c.matchingEngine.evaluate(book, profile);
-  assert.ok(Number.isFinite(score.matchScore));
-  assert.equal(score.matchPercentage, null);
-  for (const field of ['level', 'readingStyle', 'length', 'mood']) assert.equal(score.parts[field], null);
-  const changed = { ...profile, readingDifficulty: 5, maxPages: 900, themes: { spanning: 0, humor: 5 } };
-  assert.equal(c.matchingEngine.scoreBook(book, profile), c.matchingEngine.scoreBook(book, changed));
-  assert.ok(!c.matchingEngine.reasons(book, profile).some((r) => /Past bij jouw niveau|Toegankelijk/.test(r)));
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {runtime}=require('../scripts/runtime.cjs');
+test('all twenty actual learner profiles preserve source-backed, deterministic, duplicate-free results',async()=>{
+ const c=runtime(),books=await c.bookRepository.getBooks({includeUnreviewed:true});
+ const profiles=JSON.parse(fs.readFileSync('data/quality/learner-profiles.json'));
+ assert.equal(profiles.length,20);
+ for(const {name,profile} of profiles){
+  const a=c.matchingEngine.recommend(books,profile),b=c.matchingEngine.recommend(books,profile,5,{seed:42});
+  assert.deepEqual(a.map(x=>x.id),b.map(x=>x.id),name);assert.equal(new Set(a.map(x=>x.bookProfile.workKey)).size,a.length,name);
+  for(const x of a){assert.ok(c.matchingEngine.eligible(x,profile),name);assert.equal(x.matchPercentage,null);assert.ok(x.positiveEvidence.length>0);assert.ok(x.matchReasons.length>0);}
+ }
 });
-test('partial books need positive evidence and respect hard filters conservatively', () => {
-  assert.equal(c.matchingEngine.recommend([book], profile).length, 1);
-  assert.equal(c.matchingEngine.recommend([book], { ...profile, interests: ['magie'], storyPreferences: [] }).length, 0);
-  assert.equal(c.matchingEngine.recommend([{ ...book, available: false }], profile).length, 0);
-  assert.equal(c.matchingEngine.recommend([book], { ...profile, avoidTopics: ['geweld'] }).length, 0);
-  assert.equal(c.matchingEngine.recommend([book], { ...profile, language: 'nl' }).length, 0);
-  assert.equal(c.matchingEngine.recommend([book], profile, 5, { requireAura: true }).length, 0);
-});
-test('primary interest and feedback influence partial rankings without asserting absent themes', () => {
-  assert.ok(c.matchingEngine.scoreBook(book, profile) > c.matchingEngine.scoreBook(book, { ...profile, primaryInterest: 'magie' }));
-  c.matchingEngine.books = [book];
-  assert.ok(c.matchingEngine.scoreBook(book, profile, { [book.id]: 1 }) > c.matchingEngine.scoreBook(book, profile, { [book.id]: -1 }));
-  assert.ok(Number.isFinite(c.diversification.similarity(book, { ...book, themes: null, interests: [] })));
+test('all original records and 1529 Excel source rows survive normalization; model validates',async()=>{
+ const c=runtime(),books=await c.bookRepository.getBooks({includeUnreviewed:true}),baseline=JSON.parse(fs.readFileSync('data/quality/baseline.json'));
+ const ids=new Set(books.map(x=>x.id));assert.ok(baseline.ids.every(id=>ids.has(id)));
+ assert.equal(books.flatMap(x=>x.excelSources||[]).length,1529);
+ for(const b of books)assert.equal(c.bookProfile.validate(b.bookProfile).length,0,b.id);
 });

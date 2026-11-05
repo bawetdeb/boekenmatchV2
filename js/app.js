@@ -23,14 +23,29 @@
         timeZone: "Europe/Amsterdam",
       }).format(new Date(bookRepository.status.checkedAt))
     : "";
-  const collectionNote = isAura
-    ? `${bookRepository.status.verifiedCount} bevestigde titels uit de Bogerman-catalogus. Beschikbaarheid gecontroleerd op ${checkedDate}. Leeskenmerken en pagina-aantallen zijn redactionele indicaties. Controleer de actuele status in Aura. De database bevat ${bookRepository.status.excelCount} Excelregels; ${bookRepository.status.onlineMatchedCount} Excelregels zijn online bevestigd en ${bookRepository.status.onlineReadyCount} hebben brongegevens voor inhoudelijke suggesties. Bij beperkte informatie tonen we geen matchpercentage; ${bookRepository.status.pendingExcelCount} daarvan wachten nog op gecontroleerde matchgegevens.`
-    : `Fase 1 · ${books.length} testtitels. Niveau, pagina’s en beschikbaarheid zijn illustratief en nog niet gecontroleerd in Aura.`;
+  const collectionNote = `${books.length} catalogusrecords met bronvermelding. Dit zijn inhoudelijke boekentips. Als leesniveau of belevingsniveau niet beoordeeld is, melden we dat; vraag bij twijfel je docent. Beschikbaarheid is niet live gecontroleerd.`;
+  const display = (b,section,key) => {
+    const cell=b.bookProfile?.[section]?.[key];
+    return bookProfile.usable(cell) ? (Array.isArray(cell.value)?cell.value.join(" / "):String(cell.value)) : "Onbekend / niet beoordeeld";
+  };
+  function availabilityText(b) {
+    const cell=b.bookProfile.bibliographic.availability;
+    if(cell.value===null||!cell.checkedAt)return "Onbekend — controleer dit in de schoolcatalogus";
+    const date=new Intl.DateTimeFormat('nl-NL',{dateStyle:'medium',timeZone:'Europe/Amsterdam'}).format(new Date(cell.checkedAt));
+    return `${cell.value?'Aanwezig':'Niet aanwezig'} bij controle op ${date}. Dit is een momentopname, geen live uitleenstatus.`;
+  }
+  const matchLabel = b => Number.isFinite(b.matchPercentage) ? `${b.matchPercentage}% inhoudelijke aansluiting` : "Voorlopige boekentip";
+  function advancedChoices(q) {
+    if(q.key==='schoolYear')return `<details class="extra-preferences"><summary>Leeftijdsgroep (optioneel)</summary><label>Welke leeftijdsgroep past bij jou?<select id="age-band"><option value="">Liever niet aangeven</option><option value="12-13" ${p.ageMin===12?'selected':''}>12–13 jaar</option><option value="14-15" ${p.ageMin===14?'selected':''}>14–15 jaar</option><option value="16+" ${p.ageMin===16?'selected':''}>16 jaar of ouder</option></select></label><p class="small">Alleen in deze sessie. Een leeftijdsadvies bij een boek is geen leesniveau.</p></details>`;
+    if(q.key!=='readingDifficulty')return '';
+    const select=(id,label,options,current)=>`<label>${label}<select id="${id}"><option value="">Geen voorkeur</option>${options.map(([value,text])=>`<option value="${value}" ${String(current)===String(value)?'selected':''}>${text}</option>`).join('')}</select></label>`;
+    return `<details class="extra-preferences"><summary>Meer leesvoorkeuren (optioneel)</summary>${select('pace','Tempo',[[1,'Rustig'],[3,'Gemiddeld'],[5,'Snel']],p.readingSpeed)}${select('length','Boeklengte',[[150,'Tot ongeveer 150 pagina’s'],[250,'Tot ongeveer 250 pagina’s'],[400,'Tot ongeveer 400 pagina’s']],p.maxPages)}${select('realism','Verhaalwereld',[[1,'Het liefst realistisch'],[5,'Graag fantasie']],p.realismFantasy)}${select('language','Taal',[['nl','Nederlands'],['en','Engels']],p.language)}<fieldset><legend>Onderwerpen die je echt wilt uitsluiten</legend>${['horror','geweld','dood','drugs'].map(t=>`<label><input type="checkbox" data-avoid="${t}" ${p.avoidTopics.includes(t)?'checked':''}> ${t}</label>`).join('')}</fieldset><p class="small">Bij een uitsluiting laten we boeken met een onvolledige inhoudscontrole weg. Daardoor kun je weinig of geen tips krijgen.</p><label><input id="require-reading" type="checkbox" ${p.requireReadingSuitability?'checked':''}> Alleen met onderbouwde taaltoegankelijkheid</label><label><input id="require-level" type="checkbox" ${p.requireSchoolLevel?'checked':''}> Alleen met een beoordeling voor mijn schoolniveau</label><label><input id="require-available" type="checkbox" ${p.requireAvailable?'checked':''}> Alleen recent bevestigd aanwezig op school</label></details>`;
+  }
   const { groups, questions } = quizConfig;
   let current = [],
     resultVersion = 0;
   function frame(content) {
-    app.innerHTML = `<div class="shell"><header><a href="#" id="home" aria-label="BoekenMatch opnieuw beginnen"><span class="logo">B<span>✦</span></span> BoekenMatch</a><span class="school">csg Bogerman <span class="badge">${isAura ? "BOEKENCOLLECTIE" : "TESTCOLLECTIE"}</span></span></header>${content}<footer>Jouw smaak. Jouw verhaal. <span>Geen account of persoonsgegevens · antwoorden blijven in deze sessie</span></footer></div>`;
+    app.innerHTML = `<div class="shell"><header><a href="#" id="home" aria-label="BoekenMatch opnieuw beginnen"><span class="logo">B<span>✦</span></span> BoekenMatch</a><span class="school">csg Bogerman <span class="badge">${isAura ? "BOEKENCOLLECTIE" : "TESTCOLLECTIE"}</span></span></header>${content}<footer>Jouw smaak. Jouw verhaal. <span>Geen account · antwoorden blijven in deze sessie · <a href="kwaliteit.html">Datakwaliteit voor docenten</a></span></footer></div>`;
     document.getElementById("home").onclick = (e) => {
       e.preventDefault();
       welcome();
@@ -55,7 +70,7 @@
   }
   function catalog() {
     resultVersion++;
-    frame(`<main class="quiz"><h1>De boekendatabase</h1><p>${bookRepository.status.excelCount} regels uit de aangeleverde Excel. ${bookRepository.status.linkedExcelCount} regels zijn op titel en volledige auteur gekoppeld aan bestaande Aura-boeken. ${bookRepository.status.onlineMatchedCount} regels hebben online brongegevens; ${bookRepository.status.onlineReadyCount} hebben voldoende inhoudelijke aanwijzingen voor suggesties. Leesniveau en beschikbaarheid blijven onbekend waar de bron deze niet bevestigt. Overige titels zijn doorzoekbaar; ontbrekende kenmerken worden niet ingevuld.</p><label for="catalog-search">Zoek op titel of auteur</label><input id="catalog-search" type="search" placeholder="Bijvoorbeeld Slagveld of Mirjam Mous"><label for="catalog-level">Catalogusniveau uit Excel</label><select id="catalog-level"><option value="">Alle niveaus</option><option value="C">C</option><option value="D">D</option><option value="unknown">Onbekend</option></select><p id="catalog-count" role="status"></p><div id="catalog-records"></div><button id="catalog-more" class="secondary">Toon meer boeken</button><button id="catalog-back" class="primary">Terug naar de startpagina</button></main>`);
+    frame(`<main class="quiz"><h1>De boekendatabase</h1><p>${bookRepository.status.excelCount} regels uit de aangeleverde Excel. ${bookRepository.status.linkedExcelCount} regels zijn op titel en volledige auteur gekoppeld aan bestaande Aura-boeken. ${bookRepository.status.onlineMatchedCount} regels hebben online brongegevens; Inhoudelijke bruikbaarheid wordt per leerling door de nieuwe matching gecontroleerd. C en D zijn oorspronkelijke cataloguscodes, geen vmbo-schoolniveaus. Leesniveau blijft onbekend zonder beoordeling; beschikbaarheid is een gedateerde waarneming. Overige titels zijn doorzoekbaar; ontbrekende kenmerken worden niet ingevuld.</p><label for="catalog-search">Zoek op titel of auteur</label><input id="catalog-search" type="search" placeholder="Bijvoorbeeld Slagveld of Mirjam Mous"><label for="catalog-level">Catalogusniveau uit Excel</label><select id="catalog-level"><option value="">Alle niveaus</option><option value="C">C</option><option value="D">D</option><option value="unknown">Onbekend</option></select><p id="catalog-count" role="status"></p><div id="catalog-records"></div><button id="catalog-more" class="secondary">Toon meer boeken</button><button id="catalog-back" class="primary">Terug naar de startpagina</button></main>`);
     const rows = books.flatMap((book) => (book.excelSources || []).map((source) => ({ book, source })));
     let limit = 30;
     function render() {
@@ -65,7 +80,7 @@
         `${source.title} ${source.author}`.toLocaleLowerCase("nl").includes(query) &&
         (!level || (level === "unknown" ? !source.catalogLevel : source.catalogLevel?.split(/[ /-]/)[0] === level)));
       document.getElementById("catalog-count").textContent = `${filtered.length} Excelregels gevonden · ${Math.min(limit, filtered.length)} getoond`;
-      document.getElementById("catalog-records").innerHTML = filtered.slice(0, limit).map(({ book, source }) => `<article class="catalog-record"><h2>${esc(source.title)}</h2><p>${esc(source.author)}</p><dl><dt>Catalogusniveau</dt><dd>${esc(source.catalogLevel || "Onbekend")}</dd><dt>Beschikbaarheid</dt><dd>${book.catalogSource === "aura" ? `${book.available ? "Aanwezig" : "Niet aanwezig"} bij Aura-controle op ${esc(checkedDate)}` : "Onbekend — niet vermeld in Excel"}</dd><dt>Matchgegevens</dt><dd>${book.catalogSource === "aura" ? "Bestaande redactionele leeskenmerken; bronkoppeling op titel en auteur, editie niet bevestigd" : book.matchMode === "evidence" ? "Inschatting op basis van online beschrijving; schoolniveau, editie en beschikbaarheid onbekend" : book.recommendationReady ? "Bestaande redactionele leeskenmerken; beschikbaarheid en editie niet bevestigd" : "Nog te controleren — nog niet gebruikt voor aanbevelingen"}</dd><dt>Bron</dt><dd>${esc(source.source.sheet)}, rij ${source.source.row}</dd><dt>Ontbrekend in Excel</dt><dd>${esc(source.missingFields.join(", "))}</dd></dl>${sourceDetails(book)}</article>`).join("");
+      document.getElementById("catalog-records").innerHTML = filtered.slice(0, limit).map(({ book, source }) => `<article class="catalog-record"><h2>${esc(source.title)}</h2><p>${esc(source.author)}</p><dl><dt>Catalogusniveau</dt><dd>${esc(source.catalogLevel || "Onbekend")}</dd><dt>Beschikbaarheid</dt><dd>${esc(availabilityText(book))}</dd><dt>Matchgegevens</dt><dd>Broninschattingen afzonderlijk geregistreerd; schoolniveau en leesmoeilijkheid niet bevestigd. Zie de kwaliteitscontrole voor ontbrekende gegevens.</dd><dt>Bron</dt><dd>${esc(source.source.sheet)}, rij ${source.source.row}</dd><dt>Ontbrekend in Excel</dt><dd>${esc(source.missingFields.join(", "))}</dd></dl>${sourceDetails(book)}</article>`).join("");
       document.getElementById("catalog-more").hidden = limit >= filtered.length;
     }
     for (const id of ["catalog-search", "catalog-level"]) document.getElementById(id).oninput = () => { limit = 30; render(); };
@@ -96,16 +111,16 @@
                   )}</fieldset>`,
               )
               .join("") +
-            `<label class="favorite">Mijn belangrijkste interesse<select id="primary"><option value="">Kies je favoriet</option>${p.interests.map((i) => `<option ${p.primaryInterest === i ? "selected" : ""}>${esc(i)}</option>`).join("")}</select></label>`
+            `<label class="favorite">Mijn belangrijkste interesse<select id="primary"><option value="">Kies je favoriet</option>${p.interests.map((i) => `<option ${p.primaryInterest === i ? "selected" : ""}>${esc(i)}</option>`).join("")}</select></label><button type="button" id="no-interests" class="secondary">Ik weet het nog niet</button>`
           : q.type === "sliders"
             ? Object.entries(p.themes)
                 .map(
                   ([k, v]) =>
-                    `<label class="slider">${k}<output id="out-${k}">${v}</output><input type="range" min="0" max="5" step="1" value="${v}" data-theme="${k}" aria-label="${k}"></label>`,
+                    `<div class="slider"><label for="slider-${k}">${k}</label><output id="out-${k}">${v ?? "Geen voorkeur"}</output><input id="slider-${k}" type="range" min="0" max="5" step="1" value="${v ?? 2}" data-theme="${k}" aria-label="${k}"><label class="neutral-theme"><input type="checkbox" data-neutral-theme="${k}" ${v===null?"checked":""}> Geen voorkeur</label></div>`,
                 )
                 .join("")
             : choices(q, q.options)
-      }</div><p id="validation" role="status"></p><nav><button id="back" class="secondary">← ${state.step ? "Vorige" : "Startpagina"}</button><button id="next" class="primary">${state.step === questions.length - 1 ? "Ontdek mijn top 5 ✦" : "Volgende →"}</button></nav></div></main>`,
+      }</div>${advancedChoices(q)}<p id="validation" role="status"></p><nav><button id="back" class="secondary">← ${state.step ? "Vorige" : "Startpagina"}</button><button id="next" class="primary">${state.step === questions.length - 1 ? "Ontdek mijn top 5 ✦" : "Volgende →"}</button></nav></div></main>`,
     );
     document.querySelectorAll("[data-value]").forEach(
       (btn) =>
@@ -133,6 +148,7 @@
                 `Kies maximaal ${q.maxSelections}. Haal eerst een keuze weg.`;
               return;
             }
+            if(q.key==='interests') p.noClearInterests = false;
             p[q.key] = p[q.key].includes(v)
               ? p[q.key].filter((x) => x !== v)
               : [...p[q.key], v];
@@ -150,8 +166,25 @@
         (el.oninput = () => {
           p.themes[el.dataset.theme] = Number(el.value);
           document.getElementById("out-" + el.dataset.theme).value = el.value;
+          document.querySelector(`[data-neutral-theme="${el.dataset.theme}"]`).checked = false;
         }),
     );
+    document.querySelectorAll('[data-neutral-theme]').forEach(el=>el.onchange=()=>{
+      const key=el.dataset.neutralTheme;
+      p.themes[key]=el.checked?null:Number(document.querySelector(`[data-theme="${key}"]`).value);
+      document.getElementById('out-'+key).textContent=p.themes[key]??'Geen voorkeur';
+    });
+    const none=document.getElementById('no-interests');if(none)none.onclick=()=>{p.interests=[];p.primaryInterest='';p.noClearInterests=true;state.step++;quiz();};
+    const age=document.getElementById('age-band');if(age)age.onchange=()=>{
+      const bands={'12-13':[12,13],'14-15':[14,15],'16+':[16,null]};[p.ageMin,p.ageMax]=bands[age.value]||[null,null];
+    };
+    for(const [id,key] of [['pace','readingSpeed'],['length','maxPages'],['realism','realismFantasy'],['language','language']]){
+      const el=document.getElementById(id);if(el)el.onchange=()=>p[key]=el.value===''?null:key==='language'?el.value:Number(el.value);
+    }
+    for(const [id,key] of [['require-reading','requireReadingSuitability'],['require-level','requireSchoolLevel'],['require-available','requireAvailable']]){
+      const el=document.getElementById(id);if(el)el.onchange=()=>p[key]=el.checked;
+    }
+    document.querySelectorAll('[data-avoid]').forEach(el=>el.onchange=()=>{p.avoidTopics=Array.from(document.querySelectorAll('[data-avoid]:checked')).map(el=>el.dataset.avoid);});
     const primary = document.getElementById("primary");
     if (primary) primary.onchange = () => (p.primaryInterest = primary.value);
     document.getElementById("back").onclick = () => {
@@ -163,7 +196,7 @@
     document.getElementById("next").onclick = () => {
       if (
         q.key === "interests" &&
-        (!p.interests.length || !p.primaryInterest)
+        (!p.noClearInterests && (!p.interests.length || !p.primaryInterest))
       ) {
         document.getElementById("validation").textContent =
           "Kies minstens één interesse en je favoriet.";
@@ -194,10 +227,10 @@
       current.forEach((b) => state.shown.add(b.id));
     }
     frame(
-      `<main class="results"><span class="eyebrow">JOUW SMAAK, VERTAALD NAAR VERHALEN</span><h1>${current.length === 5 ? "Vijf verhalen." : current.length ? `${current.length} verhalen.` : "Geen matches."}<br><em>${current.length ? "Helemaal jouw smaak." : "Pas je antwoorden aan."}</em></h1><p>Een startpunt om iets nieuws te ontdekken. Bij voldoende gegevens tonen we een geschat matchpercentage. Bij beperkte gegevens tonen we inhoudelijke aanwijzingen, zonder percentage.</p><p class="notice">${esc(collectionNote)}</p>${!current.length ? '<p role="status">Geen beschikbare matches gevonden bij jouw leesprofiel. Pas je antwoorden aan of bekijk de schoolcatalogus.</p>' : ""}<div class="book-grid">${current
+      `<main class="results"><span class="eyebrow">JOUW SMAAK, VERTAALD NAAR VERHALEN</span><h1>${current.length === 5 ? "Vijf verhalen." : current.length ? `${current.length} verhalen.` : "Geen matches."}<br><em>${current.length ? "Om samen te ontdekken." : "Pas je antwoorden aan."}</em></h1><p>Een startpunt om iets nieuws te ontdekken. Leesniveau en gegevenszekerheid staan los van de inhoudelijke aansluiting. Onbeoordeelde boeken zijn voorlopige tips, geen bevestiging dat het niveau bij je past.</p><p class="notice">${esc(collectionNote)}</p>${!current.length ? '<p role="status">Geen voldoende onderbouwde tips met deze voorkeuren en voorwaarden. We vullen de lijst niet aan met onzekere matches. Bekijk de catalogus of vraag je docent.</p>' : ""}<div class="book-grid">${current
         .map(
           (b, i) =>
-            `<article class="book-card ${i === 0 ? "featured" : ""}"><button class="book-open" data-book="${b.id}" aria-label="Bekijk ${esc(b.title)}"><div class="cover-wrap"><img data-cover="${b.id}" src="${coverService.fallback(b)}" alt="Omslag ${esc(b.title)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><small class="cover-note" data-cover-note="${b.id}">Omslag wordt geladen</small></div><div class="book-text">${i === 0 ? '<span class="top-pick">✦ JOUW BESTE MATCH</span>' : ""}<span class="match">${b.matchMode === "evidence" ? "Inhoudelijke aanwijzingen" : `${b.matchScore}% match`}</span><h2>${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><div class="tags">${b.interests
+            `<article class="book-card ${i === 0 ? "featured" : ""}"><button class="book-open" data-book="${b.id}" aria-label="Bekijk ${esc(b.title)}"><div class="cover-wrap"><img data-cover="${b.id}" src="${coverService.fallback(b)}" alt="Omslag ${esc(b.title)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><small class="cover-note" data-cover-note="${b.id}">Omslag wordt geladen</small></div><div class="book-text">${i === 0 ? '<span class="top-pick">✦ JOUW BESTE MATCH</span>' : ""}<span class="match">${esc(matchLabel(b))}</span><p class="data-confidence">${esc(b.dataConfidence.label)} · ${b.suitability.reading==='supported'?'taaltoegankelijkheid onderbouwd':'leesbaarheid te controleren'}</p><h2>${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><div class="tags">${b.positiveEvidence.map(hit=>hit.key)
               .slice(0, 3)
               .map((t) => `<span>${esc(t)}</span>`)
               .join(
@@ -246,7 +279,7 @@
           current = current
             .map((b) => ({
               ...b,
-              matchScore: matchingEngine.scoreBook(b, p, state.feedback),
+              ...matchingEngine.evaluate(b, p, state.feedback),
             }))
             .sort((a, b) => b.matchScore - a.matchScore);
           results(true);
@@ -254,18 +287,14 @@
     );
   }
   function sourceDetails(b) {
-    if (!b.enrichment?.sources?.length) return "";
-    const links = b.enrichment.sources.flatMap((source) => {
-      try {
-        const url = new URL(source.url);
-        if (url.protocol !== "https:" || !["bogerman.auralibrary.nl", "openlibrary.org"].includes(url.hostname)) return [];
-        return [`<li><a href="${esc(url.href)}" target="_blank" rel="noopener">${esc(source.provider)}</a> · gecontroleerd ${esc(new Intl.DateTimeFormat("nl-NL", { dateStyle: "medium", timeZone: "Europe/Amsterdam" }).format(new Date(source.checkedAt)))} · titel/auteur bevestigd, editie niet bevestigd</li>`];
-      } catch { return []; }
-    });
-    const inferred = [...(b.enrichment.assessments?.interests || []), ...(b.enrichment.assessments?.storyTags || [])];
-    const unique = [...new Map(inferred.map((r) => [r.value, r])).values()];
-    return `<details class="source-details"><summary>Bronnen en onderbouwing</summary><ul>${links.join("")}</ul><p>Brongegevens: ${esc(Object.keys(b.enrichment.facts || {}).join(", ") || "geen aanvullende gegevens")}. ISBN en paginatal zijn niet overgenomen zonder editiecontrole. Een omslag uit een bevestigd catalogusrecord wordt apart als voorbeeld getoond; de druk kan afwijken.</p><p>Afgeleide beoordelingen: automatische inschattingen met middelmatige zekerheid. Geen meting van intensiteit of leesniveau.</p>${b.enrichment.assessments?.notes?.length ? `<p>${esc(b.enrichment.assessments.notes.join(" "))}</p>` : ""}<ul>${unique.map((item) => `<li><strong>${esc(item.value)}</strong>: “${esc(item.evidence)}”</li>`).join("")}</ul>${b.enrichment.conflicts?.length ? `<p>Tegenstrijdige gegevens: ${esc(b.enrichment.conflicts.map((c) => c.field).join(", "))}. Deze waarden zijn niet ingevuld.</p>` : ""}</details>`;
+    const q=b.bookProfile;if(!q)return "";
+    const rows=[];
+    for(const section of ['bibliographic','audience','reading'])for(const [key,c] of Object.entries(q[section]))if(c.value!==null&&c.evidence)rows.push({key:section+'.'+key,...c});
+    for(const group of ['interests','storyTags','themes'])for(const [key,c] of Object.entries(q.content[group]))if(c.value!==null)rows.push({key:group+'.'+key,...c});
+    const link=c=>{try{const u=new URL(c.sourceUrl);return u.protocol==='https:'?`<a href="${esc(u.href)}" target="_blank" rel="noopener">Bron</a>`:esc(c.sourcePath||'');}catch{return esc(c.sourcePath||'');}};
+    return `<details class="source-details"><summary>Bronnen en onderbouwing</summary><p>Feiten en broninschattingen staan apart. Een broninschatting bevestigt geen schoolniveau of intensiteit. ISBN en paginatal blijven onbekend zonder editiecontrole.</p><ul>${rows.map(c=>`<li><strong>${esc(c.key)}</strong>: ${esc(Array.isArray(c.value)?c.value.join(', '):String(c.value))} · ${esc(c.status)} · betrouwbaarheid ${esc(c.confidence)} · ${esc(c.checkedAt||'datum onbekend')} · ${link(c)}<br>“${esc(c.evidence||'')}”</li>`).join('')}</ul>${q.conflicts.length?`<p>Tegenstrijdige gegevens: ${esc(JSON.stringify(q.conflicts))}</p>`:''}</details>`;
   }
+
   function coverLabel(b) {
     return b.catalogCover?.scope === "school-catalog-cover"
       ? "Schoolcatalogus · druk kan afwijken"
@@ -284,7 +313,7 @@
     const d = document.getElementById("details");
     const safeAura = (() => {
       try {
-        const u = new URL(b.auraUrl);
+        const u = new URL(b.bookProfile?.bibliographic.auraUrl.value || b.auraUrl);
         return u.protocol === "https:" &&
           u.hostname === "bogerman.auralibrary.nl"
           ? u.href
@@ -293,14 +322,7 @@
         return null;
       }
     })();
-    d.innerHTML = `<button id="close" class="close" aria-label="Sluiten">✕</button><div class="modal-content"><figure><img data-cover="${b.id}" src="${esc(document.querySelector(`[data-cover="${b.id}"]`).src)}" alt="Omslag ${esc(b.title)}"><figcaption class="cover-note" data-cover-note="${b.id}">${document.querySelector(`[data-cover="${b.id}"]`).src.startsWith("data:") ? "Geen bevestigde omslag" : esc(coverLabel(b))}</figcaption></figure><div><span class="match">${b.matchMode === "evidence" ? "Inhoudelijke aanwijzingen" : `${b.matchScore}% match`}</span><h2 id="modal-title">${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><section class="match-explanation" aria-labelledby="match-why"><span class="eyebrow">GEMAAKT VOOR JOUW LEESPROFIEL</span><h3 id="match-why">Waarom dit boek bij jou past</h3><ul>${b.matchReasons.map((r) => `<li><span aria-hidden="true">✓</span> ${esc(r)}</li>`).join("")}</ul><p>Gebaseerd op jouw antwoorden · ${b.matchMode === "evidence" ? "beperkte gegevens, geen matchpercentage" : `${b.matchScore}% inhoudelijke overeenkomst`}</p></section><section class="story-summary"><h3>Waar gaat het over?</h3><p>${esc(b.teaser || b.summary || "Geen beschrijving beschikbaar")}</p>${b.matchMode === "evidence" ? '<p class="small">Kort bronfragment. Interesses en verhaalthema’s zijn automatische inschattingen op basis van deze bron; intensiteit, leesniveau en geschiktheid zijn niet bevestigd.</p>' : b.catalogSource === "excel" ? '<p class="small">Samenvatting en leeskenmerken zijn bestaande redactionele indicaties uit de oorspronkelijke app; ze komen niet uit Excel. Editie en beschikbaarheid zijn niet bevestigd.</p>' : ""}</section><dl><dt>Niveau</dt><dd>${esc(b.levels?.join(" / ") || "Onbekend — catalogusniveau C/D is geen schoolniveau")}</dd><dt>Pagina’s (indicatie)</dt><dd>${b.pages ?? "Onbekend"}</dd><dt>Thema’s</dt><dd>${b.matchMode === "evidence" ? esc((b.storyTags || []).join(", ") || "Onbekend") : Object.entries(
-      b.themes,
-    )
-      .filter(([, v]) => v >= 3)
-      .map(([k]) => k)
-      .join(
-        ", ",
-      )}</dd><dt>Locatie</dt><dd>${esc(b.location || "Onbekend")}</dd><dt>Beschikbaarheid</dt><dd>${b.catalogSource === "aura" ? `${b.available ? "Aanwezig bij laatste controle" : "Niet aanwezig bij laatste controle"} · ${esc(checkedDate)}` : "Onbekend — niet vermeld in Excel en niet bevestigd in Aura"}</dd></dl>${coverSource(b)}${sourceDetails(b)}${safeAura ? `<a class="primary" href="${esc(safeAura)}" target="_blank" rel="noopener">Bekijk in Aura ↗</a>` : `<a class="secondary" href="https://bogerman.auralibrary.nl/auraicx.aspx" target="_blank" rel="noopener">Open de schoolcatalogus ↗</a><p class="small">Zoek daar op titel of auteur. ${b.catalogSource === "aura" ? "Deze titel is bevestigd in jullie catalogus, maar heeft geen betrouwbare directe recordlink." : "Deze titel komt uit Excel; zoek op titel of auteur en controleer de actuele beschikbaarheid."}</p>`}</div></div>`;
+    d.innerHTML = `<button id="close" class="close" aria-label="Sluiten">✕</button><div class="modal-content"><figure><img data-cover="${b.id}" src="${esc(document.querySelector(`[data-cover="${b.id}"]`).src)}" alt="Omslag ${esc(b.title)}"><figcaption class="cover-note" data-cover-note="${b.id}">${document.querySelector(`[data-cover="${b.id}"]`).src.startsWith("data:") ? "Geen bevestigde omslag" : esc(coverLabel(b))}</figcaption></figure><div><span class="match">${esc(matchLabel(b))}</span><h2 id="modal-title">${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><section class="match-explanation" aria-labelledby="match-why"><span class="eyebrow">GEMAAKT VOOR JOUW LEESPROFIEL</span><h3 id="match-why">Waarom dit boek bij jou past</h3><ul>${b.matchReasons.map((r) => `<li><span aria-hidden="true">✓</span> ${esc(r)}</li>`).join("")}</ul><p>Gebaseerd op jouw antwoorden · ${esc(matchLabel(b))} · ${esc(b.dataConfidence.label)}</p><ul class="suitability-warnings">${b.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></section><section class="story-summary"><h3>Waar gaat het over?</h3><p>${esc(b.teaser || b.summary || "Geen beschrijving beschikbaar")}</p>${!b.teaser ? '<p class="small">Kort bronfragment. Interesses en verhaalthema’s zijn automatische inschattingen op basis van deze bron; intensiteit, leesniveau en geschiktheid zijn niet bevestigd.</p>' : '<p class="small">Bestaande redactionele teaser; niet als bevestigd feit of leesniveaubeoordeling gebruikt.</p>'}</section><dl><dt>Niveau</dt><dd>${esc(display(b,"audience","schoolLevels"))}</dd><dt>Leeftijdsadvies bron (vanaf)</dt><dd>${esc(display(b,"audience","ageMin"))}</dd><dt>Belevingsniveau</dt><dd>${b.suitability.experience==='supported'?'Beoordeeld voor opgegeven leeftijdsgroep':'Niet beoordeeld'}</dd><dt>Bevestigd paginatal</dt><dd>${esc(display(b,"bibliographic","pages"))}</dd><dt>Thema’s</dt><dd>${esc(Object.entries(b.bookProfile.content.storyTags).filter(([,c])=>c.value==='main'||c.value==='supporting').map(([key,c])=>key+(c.value==='main'?' (belangrijk volgens bron)':' (bijvermelding)')).join(', ')||'Onbekend')}</dd><dt>Locatie</dt><dd>${esc(display(b,"bibliographic","location"))}</dd><dt>Beschikbaarheid</dt><dd>${esc(availabilityText(b))}</dd></dl>${coverSource(b)}${sourceDetails(b)}${safeAura ? `<a class="primary" href="${esc(safeAura)}" target="_blank" rel="noopener">Bekijk in Aura ↗</a>` : `<a class="secondary" href="https://bogerman.auralibrary.nl/auraicx.aspx" target="_blank" rel="noopener">Open de schoolcatalogus ↗</a><p class="small">Zoek daar op titel of auteur. ${b.catalogSource === "aura" ? "Deze titel is bevestigd in jullie catalogus, maar heeft geen betrouwbare directe recordlink." : "Deze titel komt uit Excel; zoek op titel of auteur en controleer de actuele beschikbaarheid."}</p>`}</div></div>`;
     d.setAttribute("aria-labelledby", "modal-title");
     if (b.catalogCoverVariants?.length > 1) {
       const variants = document.createElement("div");

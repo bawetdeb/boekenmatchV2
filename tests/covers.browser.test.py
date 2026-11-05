@@ -18,12 +18,12 @@ with sync_playwright() as p:
     page.evaluate('''() => {
       const recommend = matchingEngine.recommend.bind(matchingEngine);
       matchingEngine.recommend = (books, profile, limit, options) => {
-        const target = books.find(b => b.catalogCoverVariants?.length > 1 &&
-          b.recommendationReady !== false && b.available !== false);
+        const fitting = b => ({...profile,level:'gt', interests:Object.keys(b.bookProfile.content.interests), storyPreferences:Object.keys(b.bookProfile.content.storyTags),themes:{},avoidTopics:[]});
+        const target = books.find(b => b.catalogCoverVariants?.length > 1 && matchingEngine.eligible(b,fitting(b)));
         if (!target) throw new Error('No actual catalog book with multiple covers');
         Object.assign(profile, {level: target.levels?.[0] || 'gt',
-          interests: target.interests.slice(0, 12), primaryInterest: target.interests[0] || '',
-          storyPreferences: (target.storyTags || []).slice(0, 5), themes: {}, avoidTopics: []});
+          interests: Object.keys(target.bookProfile.content.interests).slice(0,12), primaryInterest: Object.keys(target.bookProfile.content.interests)[0] || '',
+          storyPreferences: Object.keys(target.bookProfile.content.storyTags).slice(0,5), themes: {}, avoidTopics: []});
         return recommend([target], profile, limit, options);
       };
     }''')

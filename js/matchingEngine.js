@@ -1,262 +1,151 @@
-window.MATCH_WEIGHTS = {
-  level: 0.25,
-  interests: 0.25,
-  themes: 0.25,
-  readingStyle: 0.1,
-  length: 0.05,
-  mood: 0.1,
-};
+window.MATCH_WEIGHTS = {level:0.25, interests:0.25, themes:0.25, readingStyle:0.10, length:0.05, mood:0.10};
 window.matchingEngine = {
-  clamp(n, min = 0, max = 1) {
-    return Math.max(min, Math.min(max, n));
+  clamp(n,min=0,max=1){ return Math.max(min,Math.min(max,n)); },
+  profileFor(book){ return book.bookProfile || bookProfile.normalize(book).bookProfile; },
+  known(cell){ return bookProfile.usable(cell) ? cell.value : null; },
+  role(cell){
+    if(!cell || (!cell.sourceUrl && !cell.sourcePath) || !cell.evidence || !['supported','reviewed','provisional','fact'].includes(cell.status))return null;
+    return ({main:1,supporting:0.35,absent:0})[cell.value] ?? null;
   },
-  eligible(b, p, options = {}) {
-    if (b.recommendationReady === false) return false;
-    const levels = ["basis", "kader", "gt"],
-      target = levels.indexOf(p.level);
-    if (b.matchMode === "evidence") {
-      return target >= 0 && b.available !== false &&
-        (!b.levels || b.levels.some((l) => levels.includes(l) && Math.abs(levels.indexOf(l) - target) <= 1)) &&
-        !(p.avoidTopics || []).length &&
-        (!p.language || b.language === p.language) &&
-        !options.requireAura &&
-        ((p.interests || []).some((i) => b.interests.includes(i)) ||
-         (p.storyPreferences || []).some((t) => b.storyTags.includes(t)));
-    }
-    return (
-      b.available !== false &&
-      target >= 0 &&
-      b.levels.some(
-        (l) => levels.includes(l) && Math.abs(levels.indexOf(l) - target) <= 1,
-      ) &&
-      !(p.avoidTopics || []).some((t) => b.sensitiveTopics.includes(t)) &&
-      (!p.language || b.language === p.language) &&
-      (!options.requireAura || (b.auraId && b.catalogSource === "aura"))
-    );
+  currentAvailability(profile){
+    const c=profile.bibliographic.availability;
+    const age=(Date.parse(profile.referenceDate)-Date.parse(c.checkedAt))/86400000;
+    return this.known(c)!==null && age>=0 && age<=7 ? c.value : null;
   },
-  interestStrength(b, interest) {
-    if (b.interests.includes(interest)) return 1;
-    const related = {
-      "andere sport": "sport",
-      fitness: "sport",
-      basketbal: "sport",
-      vechtsport: "sport",
-      skateboarden: "sport",
-      wintersport: "sport",
-      "Formule 1": "sport",
-      politiek: "geschiedenis",
-      "andere landen": "reizen",
-      "volwassen worden": "identiteit",
-      films: "entertainment",
-      series: "entertainment",
-      YouTube: "social media",
-      influencers: "social media",
-      "reality-tv": "entertainment",
+  suitability(book,p){
+    const q=this.profileFor(book), levels=this.known(q.audience.schoolLevels), difficulty=this.known(q.reading.difficulty);
+    const capacity=({1:2,2:3,3:5})[p.readingAbility]||3;
+    const easy=this.known(q.reading.shortSentences)===true && this.known(q.reading.accessibleVocabulary)===true;
+    const reading=difficulty!==null ? (difficulty<=capacity?'supported':'outside') : (easy?'supported':'unknown');
+    const min=this.known(q.audience.ageMin), experienceMin=this.known(q.audience.experienceAgeMin);
+    return {school:levels ? (levels.includes(p.level)?'supported':'outside'):'unknown',reading,
+      age:min!==null && Number.isFinite(p.ageMax)&&min>p.ageMax ? 'outside' : min!==null&&Number.isFinite(p.ageMin)&&min<=p.ageMin ? 'supported':'unknown',
+      experience:experienceMin!==null&&Number.isFinite(p.ageMax)&&experienceMin>p.ageMax?'outside':experienceMin!==null&&Number.isFinite(p.ageMin)&&experienceMin<=p.ageMin?'supported':'unknown',
+      ageMin:min};
+  },
+  evaluate(book,p,feedback={}){
+    const q=this.profileFor(book), entries=[], content=[], w=window.MATCH_WEIGHTS;
+    const add=(key,weight,fit,cell,note,coverage=1)=>{
+      const usable=Number.isFinite(fit);
+      entries.push({key,weight,fit:usable?this.clamp(fit):null,source:cell||null,note:note||'',coverage:usable?coverage:0});
     };
-    return related[interest] && b.interests.includes(related[interest])
-      ? 0.3
-      : 0;
-  },
-  themeValue(b, key) {
-    return this.clamp((b.themes[key] ?? 0) / 5);
-  },
-  evaluate(b, p, feedback = {}) {
-    if (b.matchMode === "evidence") return this.evaluateEvidence(b, p, feedback);
-    const interests = p.interests || [],
-      selected = p.storyPreferences || [],
-      intensities = Object.entries(p.themes || {});
-    const importance = (i) => (i === p.primaryInterest ? 2 : 1);
-    const total = interests.reduce((s, i) => s + importance(i), 0);
-    const interest = total
-      ? interests.reduce(
-          (s, i) => s + importance(i) * this.interestStrength(b, i),
-          0,
-        ) / total
-      : null;
-    const ability = p.readingAbility ?? 2,
-      capacity = { 1: 2, 2: 3, 3: 5 }[ability] || 3;
-    const level =
-      (b.levels.includes(p.level) ? 1 : 0.12) * 0.75 +
-      0.25 * this.clamp(1 - Math.max(0, b.readingDifficulty - capacity) / 3);
-    const wanted = p.readingDifficulty;
-    const difficulty =
-      wanted == null
-        ? null
-        : this.clamp(1 - Math.abs(b.readingDifficulty - wanted) / 4);
-    const tempo =
-      p.readingSpeed == null
-        ? null
-        : this.clamp(1 - Math.abs(b.readingSpeed - p.readingSpeed) / 4);
-    let styleParts = [difficulty, tempo].filter((x) => x !== null);
-    if (p.readingMotivation <= 2)
-      styleParts.push(
-        (this.clamp(1 - (b.chapterLength - 1) / 5) +
-          this.themeValue(b, "actie") +
-          this.clamp((b.narrativeClarity || 3) / 5) +
-          this.clamp((b.fastStart || b.readingSpeed) / 5)) /
-          4,
-      );
-    const style = styleParts.length
-      ? styleParts.reduce((s, v) => s + v, 0) / styleParts.length
-      : null;
-    const story = selected.length
-      ? selected.reduce((s, k) => s + this.themeValue(b, k), 0) /
-        selected.length
-      : null;
-    const intensity = intensities.length
-      ? intensities.reduce(
-          (s, [k, v]) => s + 1 - Math.abs((b.themes[k] || 0) - v) / 5,
-          0,
-        ) / intensities.length
-      : null;
-    const realism =
-      p.realismFantasy == null
-        ? null
-        : this.clamp(1 - Math.abs(b.realismFantasy - p.realismFantasy) / 4);
-    const moodParts = [intensity, realism].filter((x) => x !== null);
-    const parts = {
-      level,
-      interests: interest,
-      themes: story,
-      readingStyle: style,
-      length:
-        p.maxPages == null
-          ? null
-          : this.clamp(1 - Math.max(0, b.pages - p.maxPages) / 400),
-      mood: moodParts.length
-        ? moodParts.reduce((s, v) => s + v, 0) / moodParts.length
-        : null,
-    };
-    const active = Object.entries(MATCH_WEIGHTS).filter(
-      ([k, w]) => parts[k] !== null && Number.isFinite(w) && w > 0,
-    );
-    const weightTotal = active.reduce((s, [, w]) => s + w, 0);
-    const weighted = active.reduce((s, [k, w]) => s + w * parts[k], 0);
-    const combinationPossible =
-      total > 0 && (selected.length > 0 || intensities.some(([, v]) => v >= 4));
-    const combination = combinationPossible
-      ? 0.05 *
-        (interest || 0) *
-        Math.max(
-          0,
-          ...selected.map((k) => this.themeValue(b, k)),
-          ...intensities
-            .filter(([, v]) => v >= 4)
-            .map(([k]) => this.themeValue(b, k)),
-        )
-      : 0;
-    let penalty = 0;
-    if (p.readingMotivation <= 2)
-      penalty +=
-        Math.max(0, b.readingDifficulty - 2) * 0.05 +
-        Math.max(0, b.pages - 200) / 4000 +
-        Math.max(0, 4 - b.readingSpeed) * 0.03;
-    if (p.schoolYear && !b.schoolYear.includes(Number(p.schoolYear)))
-      penalty += 0.04;
-    if (p.realismFantasy === 1 && b.realismFantasy >= 4) penalty += 0.12;
-    const maximum = weightTotal + (combinationPossible ? 0.05 : 0);
-    const base = maximum
-      ? (100 * (weighted + combination - penalty)) / maximum
-      : 0;
-    let adjustment = 0;
-    for (const [id, f] of Object.entries(feedback)) {
-      const source = this.books?.find((x) => x.id === id);
-      if (source && [1, -1].includes(f))
-        adjustment += f * 8 * diversification.similarity(b, source);
+    const levels=this.known(q.audience.schoolLevels);
+    if(p.level)add('schoolLevel',w.level*.6,levels ? (levels.includes(p.level)?1:0):null,q.audience.schoolLevels);
+    const years=this.known(q.audience.schoolYears);
+    if(p.schoolYear)add('schoolYear',w.level*.2,years ? (years.includes(Number(p.schoolYear))?1:0.2):null,q.audience.schoolYears);
+    const difficulty=this.known(q.reading.difficulty), capacity=({1:2,2:3,3:5})[p.readingAbility]||3;
+    if(p.readingAbility)add('readingAbility',w.level*.2,difficulty===null?null:this.clamp(1-Math.max(0,difficulty-capacity)/3),q.reading.difficulty);
+    const interests=p.interests||[], total=interests.reduce((sum,k)=>sum+(k===p.primaryInterest?2:1),0);
+    for(const key of interests){
+      const cell=q.content.interests[key],value=this.role(cell);
+      add('interest:'+key,w.interests*(key===p.primaryInterest?2:1)/total,value===null?null:(value===0?0:.5+.5*value),cell);
+      if(value>0)content.push({key,semantic:key,value,cell,main:value===1});
     }
-    adjustment = this.clamp(adjustment, -15, 15);
-    return {
-      matchScore: Math.round(this.clamp(base + adjustment, 0, 100)),
-      parts,
-      weighted,
-      combination,
-      penalty,
-      maximum,
-      feedbackAdjustment: adjustment,
-    };
-  },
-  scoreBook(b, p, feedback = {}) {
-    return this.evaluate(b, p, feedback).matchScore;
-  },
-  reasons(b, p) {
-    if (b.matchMode === "evidence") {
-      const interests = (p.interests || []).filter((i) => b.interests.includes(i));
-      const stories = (p.storyPreferences || []).filter((t) => b.storyTags.includes(t));
-      return [interests.length ? "Bronbeschrijving sluit aan bij " + interests.slice(0, 2).join(" en ") : null,
-        stories.length ? "Aanwijzingen voor " + stories.slice(0, 2).join(" en ") : null,
-        "Inschatting op basis van bronbeschrijving; leesniveau onbekend"].filter(Boolean).slice(0, 3);
+    const stories=p.storyPreferences||[];
+    const semantic={romantiek:'verliefdheid',misdaad:'criminaliteit',technologie:'computers',waargebeurd:'waargebeurde verhalen'};
+    for(const key of stories){
+      const cell=q.content.storyTags[key],value=this.role(cell);
+      add('story:'+key,w.themes/stories.length,value===null?null:(value===0?0:.5+.5*value),cell);
+      if(value>0)content.push({key,semantic:semantic[key]||key,value,cell,main:value===1});
     }
-    const r = [],
-      hit = (p.interests || []).filter((i) => b.interests.includes(i));
-    if (hit.length) r.push("Past bij " + hit.slice(0, 2).join(" en "));
-    const desired = (p.storyPreferences || []).filter(
-      (k) => (b.themes[k] || 0) >= 4,
-    );
-    if (desired.length) r.push("Veel " + desired.slice(0, 2).join(" en "));
-    else {
-      const intensity = Object.entries(p.themes || {}).find(
-        ([k, v]) => v >= 4 && (b.themes[k] || 0) >= 4,
-      );
-      if (intensity) r.push("Veel " + intensity[0]);
+    const intensities=Object.entries(p.themes||{}).filter(([,v])=>Number.isFinite(v));
+    for(const [key,wanted] of intensities){
+      const cell=q.content.themes[key],amount=this.known(cell);
+      const presence=q.content.storyTags[key],role=this.role(presence);
+      if(amount!==null)add('intensity:'+key,w.mood/intensities.length,1-Math.abs(amount-wanted)/5,cell,'Gemeten/beoordeelde hoeveelheid');
+      else if(role>0 && (wanted===0||wanted>=3)){
+        add('intensity:'+key,w.mood/intensities.length,wanted===0?.15:.65,presence,'Alleen aanwezigheid bekend; hoeveelheid onbekend',.5);
+        if(wanted>=3)content.push({key,semantic:semantic[key]||key,value:role,cell:presence,main:role===1});
+      }else add('intensity:'+key,w.mood/intensities.length,null,cell,'Hoeveelheid onbekend');
     }
-    if (b.levels.includes(p.level)) r.push("Past bij jouw niveau");
-    if (b.readingDifficulty <= 2 && p.readingMotivation <= 2)
-      r.push("Toegankelijk te lezen");
-    if (b.readingSpeed >= 4 && p.readingSpeed >= 4)
-      r.push("Een verhaal met vaart");
-    if (p.maxPages != null && b.pages <= p.maxPages)
-      r.push("Binnen jouw gewenste boeklengte");
-    return r.slice(0, 3);
-  },
-  evaluateEvidence(b, p, feedback = {}) {
-    const hits = (p.interests || []).filter((i) => b.interests.includes(i));
-    const stories = (p.storyPreferences || []).filter((t) => b.storyTags.includes(t));
-    // A bounded ranking heuristic, never a displayed percentage. Unknown
-    // dimensions remain null; an unmentioned theme does not mean intensity zero.
-    const support = hits.reduce((sum, i) => sum + (i === p.primaryInterest ? 2 : 1), 0);
-    let penalty = 0;
-    for (const [theme, value] of Object.entries(p.themes || {}))
-      if (value === 0 && b.storyTags.includes(theme)) penalty += 8;
-    let adjustment = 0;
-    for (const [id, value] of Object.entries(feedback)) {
-      const source = this.books?.find((x) => x.id === id);
-      if (source && [1, -1].includes(value)) adjustment += value * 8 * diversification.similarity(b, source);
+    if(p.readingDifficulty!=null)add('difficulty',w.readingStyle*.6,difficulty===null?null:1-Math.abs(difficulty-p.readingDifficulty)/4,q.reading.difficulty);
+    const speed=this.known(q.reading.speed);
+    if(p.readingSpeed!=null)add('speed',w.readingStyle*.4,speed!==null?1-Math.abs(speed-p.readingSpeed)/4:
+      this.known(q.reading.briskPace)===true?(p.readingSpeed>=4?.85:.25):null,speed!==null?q.reading.speed:q.reading.briskPace);
+    if(p.readingMotivation<=2 && !(p.readingDifficulty>=4)){
+      const keys=['shortSentences','accessibleVocabulary','shortChapters','clearStoryline','fastStart'];
+      for(const key of keys){const v=this.known(q.reading[key]);add('motivation:'+key,.06/keys.length,v===null?null:(v?1:0),q.reading[key]);}
     }
-    adjustment = this.clamp(adjustment, -15, 15);
-    return { matchScore: Math.round(this.clamp(40 + Math.min(30, support * 10) + Math.min(30, stories.length * 10) - penalty + adjustment, 0, 85)),
-      scoreKind: "evidence-ranking", matchPercentage: null,
-      parts: { level: null, interests: hits.length ? "positive-evidence" : null,
-        themes: stories.length ? "positive-evidence" : null, readingStyle: null, length: null, mood: null },
-      evidence: { interests: hits, storyTags: stories }, penalty,
-      feedbackAdjustment: adjustment, unknownDimensions: ["level", "readingStyle", "length", "mood"] };
-  },
-  recommend(books, p, limit = 5, options = {}) {
-    this.books = books;
-    const excluded = new Set(options.exclude || []),
-      feedback = options.feedback || {};
-    const ranked = books
-      .filter((b) => this.eligible(b, p, options))
-      .map((b) => ({
-        ...b,
-        matchScore: this.scoreBook(b, p, feedback),
-        matchReasons: this.reasons(b, p),
-      }))
-      .sort((a, b) => b.matchScore - a.matchScore || a.id.localeCompare(b.id));
-    let fresh = ranked
-      .filter((b) => !excluded.has(b.id) && feedback[b.id] !== -1)
-      .map((b) => ({ ...b, noveltyTier: 0 }));
-    if (fresh.length < limit) {
-      const seen = ranked
-        .filter((b) => excluded.has(b.id) && feedback[b.id] !== -1)
-        .map((b) => ({ ...b, noveltyTier: 1 }));
-      fresh = [...fresh, ...seen];
-      if (fresh.length < limit) {
-        const rejected = ranked
-          .filter((b) => feedback[b.id] === -1)
-          .map((b) => ({ ...b, noveltyTier: 2 }));
-        fresh = [...fresh, ...rejected];
-      }
+    const pages=this.known(q.bibliographic.pages);
+    if(p.maxPages!=null)add('length',w.length,pages===null?null:1-Math.max(0,pages-p.maxPages)/400,q.bibliographic.pages);
+    const realism=this.known(q.content.realismFantasy);
+    if(p.realismFantasy!=null){
+      const fantasy=q.content.storyTags.fantasy, speculative=this.role(fantasy);
+      add('realism',.05,realism!==null?1-Math.abs(realism-p.realismFantasy)/4:
+        speculative>0?(p.realismFantasy<=2?.15:p.realismFantasy>=4?.8:null):null,
+        realism!==null?q.content.realismFantasy:fantasy,realism===null?'Fantasie-elementen bekend; schaalwaarde onbekend':'Beoordeelde schaalwaarde',realism===null?.5:1);
     }
-    return diversification.select(fresh, limit, { seed: options.seed ?? 0 });
+    const requested=entries.reduce((sum,e)=>sum+e.weight,0);
+    const observed=entries.filter(e=>e.fit!==null);
+    // Unknown entries make no positive or negative contribution. The fixed
+    // denominator depends on the pupil's requests, never metadata completeness.
+    const contribution=observed.reduce((sum,e)=>sum+e.weight*(e.fit-.5),0);
+    let adjustment=0;
+    for(const [id,value] of Object.entries(feedback)){
+      const other=this.books?.find(b=>b.id===id);
+      if(other && [1,-1].includes(value)) adjustment+=value*6*diversification.similarity(book,other);
+    }
+    adjustment=this.clamp(adjustment,-8,8);
+    const score=requested ? this.clamp(50+100*contribution/requested+adjustment,0,100):50;
+    const coverage=requested?observed.reduce((sum,e)=>sum+e.weight*e.coverage,0)/requested:0;
+    const unique=new Map();for(const hit of content){const old=unique.get(hit.semantic);if(!old||old.value<hit.value)unique.set(hit.semantic,hit);}
+    const positive=[...unique.values()];
+    const enoughPositive=positive.some(h=>h.main)||positive.length>=2;
+    const fit=this.suitability(book,p);
+    const warnings=[];
+    if(fit.school==='unknown')warnings.push('Schoolniveau niet beoordeeld');
+    if(fit.reading==='unknown')warnings.push('Leesmoeilijkheid onbekend');
+    if(fit.reading==='outside')warnings.push('Moeilijker dan je aangegeven leesvaardigheid');
+    if(fit.experience==='unknown')warnings.push('Belevingsniveau niet beoordeeld');
+    if(fit.age!=='supported'&&fit.ageMin!==null)warnings.push(`Bron noemt vanaf ongeveer ${fit.ageMin} jaar; controleer of dit bij je past`);
+    const percentage=coverage>=.85 && fit.school==='supported' && fit.reading==='supported' && positive.length>=2 ? Math.round(score):null;
+    return {matchScore:Math.round(score*100)/100,matchPercentage:percentage,scoreKind:'uniform-evidence',criteria:entries,
+      requestedWeight:requested,contribution,feedbackAdjustment:adjustment,enoughPositive,positiveEvidence:positive,
+      dataConfidence:{coverage:Math.round(coverage*100),label:coverage>=.85?'Goed onderbouwd':coverage>=.5?'Deels onderbouwd':'Beperkte gegevens'},
+      suitability:fit,warnings,parts:{level:fit.school==='unknown'?null:(fit.school==='supported'?1:0),
+        readingStyle:difficulty===null?null:difficulty,length:pages===null?null:pages,mood:observed.some(e=>e.key.startsWith('intensity:'))?'partial':null}};
   },
+  eligible(book,p,options={}){
+    if(!['basis','kader','gt'].includes(p.level))return false;
+    const q=this.profileFor(book), fit=this.suitability(book,p);
+    if(fit.school==='outside'||fit.experience==='outside'||fit.age==='outside')return false;
+    const available=this.currentAvailability(q);
+    if(available===false || ((p.requireAvailable||options.requireAvailable)&&available!==true))return false;
+    if(p.language && this.known(q.bibliographic.language)!==p.language)return false;
+    if(options.requireAura && !this.known(q.bibliographic.auraId))return false;
+    if((p.requireSchoolLevel||options.requireSchoolLevel)&&fit.school!=='supported')return false;
+    if((p.requireReadingSuitability||options.requireReadingSuitability)&&fit.reading!=='supported')return false;
+    const avoid=p.avoidTopics||[];
+    if(avoid.length){
+      const topics=this.known(q.content.sensitiveTopics);
+      if(this.known(q.content.sensitiveTopicsComplete)!==true || !Array.isArray(topics) || avoid.some(t=>topics.includes(t)))return false;
+    }
+    const summary=this.known(q.bibliographic.summary);
+    const manual=Object.values(q.content.interests).concat(Object.values(q.content.storyTags)).some(c=>c.status==='reviewed');
+    if((!summary || summary.length<60)&&!manual)return false;
+    return this.evaluate(book,p,{}).enoughPositive;
+  },
+  reasons(book,p){
+    const e=this.evaluate(book,p,{}),reasons=[];
+    for(const hit of e.positiveEvidence.slice(0,2)) reasons.push(hit.main?`Past bij je keuze voor ${hit.key} (broninschatting)`:`In de bron staat ook iets over ${hit.key}`);
+    const q=this.profileFor(book);
+    if(e.suitability.school==='supported')reasons.push('Niveau-indicatie sluit aan bij jouw schoolniveau');
+    else if(this.known(q.reading.shortSentences)===true&&this.known(q.reading.accessibleVocabulary)===true)reasons.push('De bron noemt korte zinnen en eenvoudige woorden');
+    else if(p.readingSpeed>=4&&this.known(q.reading.briskPace)===true)reasons.push('De bron beschrijft een vlot verhaaltempo');
+    return reasons.slice(0,3);
+  },
+  scoreBook(book,p,feedback={}){return this.evaluate(book,p,feedback).matchScore;},
+  recommend(books,p,limit=5,options={}){
+    this.books=books; const excluded=new Set(options.exclude||[]),feedback=options.feedback||{};
+    const ranked=books.filter(b=>this.eligible(b,p,options)).map(book=>{
+      const e=this.evaluate(book,p,feedback);return {...book,...e,matchReasons:this.reasons(book,p),recommendationKind:e.suitability.school==='supported'&&e.suitability.reading==='supported'?'supported':'content-suggestion'};
+    }).sort((a,b)=>b.matchScore-a.matchScore||a.id.localeCompare(b.id));
+    const shownWorks=new Set(books.filter(b=>excluded.has(b.id)).map(b=>this.profileFor(b).workKey));
+    const dislikedWorks=new Set(books.filter(b=>feedback[b.id]===-1).map(b=>this.profileFor(b).workKey));
+    const seen=b=>excluded.has(b.id)||shownWorks.has(this.profileFor(b).workKey);
+    const disliked=b=>feedback[b.id]===-1||dislikedWorks.has(this.profileFor(b).workKey);
+    const tiers=[ranked.filter(b=>!seen(b)&&!disliked(b)),ranked.filter(b=>seen(b)&&!disliked(b)),ranked.filter(b=>disliked(b))];
+    const candidates=[];for(let i=0;i<tiers.length;i++){candidates.push(...tiers[i].map(b=>({...b,noveltyTier:i})));if(new Set(candidates.map(b=>this.profileFor(b).workKey)).size>=limit)break;}
+    return diversification.select(candidates,limit);
+  }
 };

@@ -65,7 +65,7 @@ with sync_playwright() as p:
     page.locator('#next').click()
     assert page.locator('.book-card').count() == 5
     assert page.evaluate('bookRepository.status.source') == 'aura'
-    assert 'bevestigde titels' in page.locator('.notice').inner_text()
+    assert 'belevingsniveau' in page.locator('.notice').inner_text()
     first = page.locator('[data-book]').evaluate_all('(els)=>els.map(x=>x.dataset.book)')
     page.locator('[data-book]').first.hover()
     assert page.locator('.hover-summary').count() == 0
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     assert page.locator('.story-summary').is_visible()
     assert 'Beschikbaarheid' in page.locator('dialog').inner_text()
     detail_text = page.locator('dialog').inner_text()
-    assert 'laatste controle' in detail_text or 'Onbekend — niet vermeld in Excel' in detail_text
+    assert 'waarneming' in detail_text.lower() or 'Onbekend' in detail_text
     if 'Inhoudelijke aanwijzingen' in page.locator('dialog .match').inner_text():
         assert '%' not in page.locator('dialog .match').inner_text()
         assert 'leesniveau' in detail_text.lower()
@@ -122,18 +122,23 @@ with sync_playwright() as p:
     page.locator('#next').click()
     assert page.locator('.book-card').count() > 0
     page.locator('[data-book]').first.click()
-    assert 'Onbekend — niet vermeld in Excel' in page.locator('dialog').inner_text()
+    assert 'Onbekend' in page.locator('dialog').inner_text()
     assert 'automatische inschattingen' in page.locator('.story-summary').inner_text()
     assert '%' not in page.locator('dialog .match').inner_text()
-    assert 'geen matchpercentage' in page.locator('.match-explanation').inner_text()
+    assert 'Voorlopige boekentip' in page.locator('.match-explanation').inner_text()
     page.locator('dialog .source-details summary').click()
     assert page.locator('dialog .source-details a').count() > 0
-    assert 'middelmatige zekerheid' in page.locator('dialog .source-details').inner_text()
+    assert 'betrouwbaarheid' in page.locator('dialog .source-details').inner_text()
     page.wait_for_function('''() => {
       const image = document.querySelector('dialog img[data-cover]');
       return image.complete && image.naturalWidth > 70 && image.src.includes('/assets/covers/');
     }''')
     assert 'druk kan afwijken' in page.locator('dialog figcaption').inner_text()
+    page.goto('http://127.0.0.1:8000/kwaliteit.html')
+    page.wait_for_function("document.querySelector('#quality-status').textContent.includes('Gegenereerd')")
+    assert page.locator('#quality-queue article').count() == 20
+    page.locator('#quality-search').fill('Erebos')
+    assert 'Erebos' in page.locator('#quality-queue').inner_text()
     assert not errors, errors
-    print('PASS: 8 steps, school years 1–4, progress/back, 12-interest and 5-theme limits, neutral choices, sliders, removed preferences neutral, modal, feedback, unseen alternatives, responsive sizes, reduced motion, session reload; no JavaScript errors')
+    print('PASS: 8 steps, school years 1–4, progress/back, 12-interest and 5-theme limits, neutral choices, sliders, optional preferences neutral, modal, feedback, unseen alternatives, responsive sizes, reduced motion, session reload; no JavaScript errors')
     browser.close()

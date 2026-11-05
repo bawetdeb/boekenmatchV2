@@ -4,11 +4,18 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 function context(catalog = JSON.parse(fs.readFileSync('data/library-catalog.json', 'utf8'))) {
   const online = JSON.parse(fs.readFileSync('data/enriched-catalog.json', 'utf8'));
-  const c = { structuredClone, URL, fetch: async (url) => ({ ok: true, json: async () => structuredClone(url.includes('cover-catalog') ? {schemaVersion: 1, sourceSha256: catalog.sourceSha256, records: {}} : url.includes('enriched-catalog') ? online : catalog) }) };
+  const additions = url => JSON.parse(fs.readFileSync(url, 'utf8'));
+  const c = { structuredClone, URL, fetch: async (url) => ({ ok: true, json: async () => structuredClone(/book-assessments|book-reviews|availability-observations/.test(url) ? additions(url) : url.includes('cover-catalog') ? {schemaVersion: 1, sourceSha256: catalog.sourceSha256, records: {}} : url.includes('enriched-catalog') ? online : catalog) }) };
   c.window = c;
   vm.createContext(c);
-  for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
+  for (const file of ['data/books.js', 'data/aura-catalog.js', 'js/bookProfile.js', 'js/bookRepository.js', 'js/diversification.js', 'js/matchingEngine.js'])
     vm.runInContext(fs.readFileSync(file, 'utf8'), c);
+  const get = c.bookRepository.getBooks.bind(c.bookRepository);
+  c.bookRepository.getBooks = async options => {
+    const original = c.fetch;
+    c.fetch = async url => /book-assessments|book-reviews|availability-observations/.test(url) ? {ok:true,json:async()=>({...additions(url), sourceSha256:catalog.sourceSha256})} : original(url);
+    try {return await get(options);} finally {c.fetch=original;}
+  };
   return c;
 }
 test('live database preserves every Excel row and original unknowns', async () => {
@@ -47,7 +54,7 @@ test('catalog is actually used in matching without scoring incomplete books', as
     storyPreferences: ['sport'], avoidTopics: [] };
   const matches = c.matchingEngine.recommend(books, profile);
   assert.equal(matches.length, 5);
-  assert.ok(matches.every((b) => Number.isFinite(b.matchScore) && b.recommendationReady !== false));
+  assert.ok(matches.every((b) => Number.isFinite(b.matchScore) && b.bookProfile && b.matchPercentage === null));
   const added = books.filter((b) => b.catalogSource === 'excel' && b.recommendationReady);
   assert.ok(added.length > 0);
   assert.ok(added.some((b) => c.matchingEngine.recommend([b], profile).length === 1));
@@ -61,7 +68,7 @@ test('similar titles, different authors and ambiguous matches are never merged',
     { id: 'two', title: known.title + ' vervolg', author: known.author, source: {}, available: null },
   ];
   c.fetch = async (url) => ({ ok: true, json: async () => url.includes('cover-catalog') ? {schemaVersion: 1, records: {}} : url.includes('enriched-catalog') ?
-    { schemaVersion: 1, recordCount: 0, records: [] } : { source: 'excel', recordCount: 2, records } });
+    { schemaVersion: 1, sourceSha256: JSON.parse(fs.readFileSync('data/library-catalog.json')).sourceSha256, recordCount: 0, records: [] } : { source: 'excel', sourceSha256: JSON.parse(fs.readFileSync('data/library-catalog.json')).sourceSha256, recordCount: 2, records } });
   const books = await c.bookRepository.getBooks({ includeUnreviewed: true });
   assert.equal(c.bookRepository.status.linkedExcelCount, 0);
   assert.equal(books.length, original.length + 2);
