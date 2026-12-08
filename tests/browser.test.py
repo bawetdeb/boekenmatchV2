@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', headless=True, args=['--no-sandbox'])
@@ -134,6 +134,47 @@ with sync_playwright() as p:
       return image.complete && image.naturalWidth > 70 && image.src.includes('/assets/covers/');
     }''')
     assert 'druk kan afwijken' in page.locator('dialog figcaption').inner_text()
+    # Exercise representative shelf labels through the actual cards and reroll.
+    page.evaluate("""() => {
+      matchingEngine.recommend = (books, profile, limit, options) => {
+        const lampje = books.find(b => b.title === 'Lampje');
+        const b = books.find(b => b.title === 'Achtste-groepers huilen niet');
+        const c = books.find(b => b.catalogSource === 'excel' && b.catalogLevel === 'C');
+        const d = books.find(b => b.catalogSource === 'excel' && b.catalogLevel === 'D');
+        const unknown = books.find(b => /^N4/.test(b.catalogLevel ?? '') && !b.excelSources.some(r => r.catalogLevel));
+        const first = [b, lampje, c, d, unknown];
+        const second = [
+          { ...c, catalogLevel: 'C+', excelSources: [] },
+          { ...d, catalogLevel: 'D / N3 (12-15 jaar)' },
+          { ...b, excelSources: [{catalogLevel: 'C'}] },
+          { ...unknown, catalogLevel: null, excelSources: [] },
+          { ...lampje, catalogSource: 'test', excelSources: [] },
+        ];
+        return (options.exclude.includes(b.id) ? second : first).map(book => ({
+          ...book, interests: book.interests ?? [], matchScore: 90, matchReasons: [],
+        }));
+      };
+    }""")
+    page.keyboard.press('Escape')
+    page.locator('#edit').click()
+    for _ in range(5):
+        page.locator('#next').click()
+    school = page.locator('[data-value="school"]')
+    if school.get_attribute("aria-pressed") != "true":
+        school.click()
+    page.locator('#primary').select_option(label='school')
+    for _ in range(3):
+        page.locator('#next').click()
+    for width in [390, 1280]:
+        page.set_viewport_size({'width':width, 'height':900})
+        expected = ['Te vinden bij B', 'Te vinden bij B', 'Te vinden bij C', 'Te vinden bij D', 'Kastindeling onbekend']
+        assert page.locator('.book-shelf').all_inner_texts() == expected
+        for button, label in zip(page.locator('.book-open').all(), expected):
+            assert button.get_attribute('aria-describedby')
+            expect(button).to_have_accessible_description(label)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#more').click()
+    assert page.locator('.book-shelf').all_inner_texts() == ['Te vinden bij C', 'Te vinden bij D'] + ['Kastindeling onbekend'] * 3
     assert not errors, errors
     print('PASS: 8 steps, school years 1–4, progress/back, 12-interest and 5-theme limits, neutral choices, sliders, removed preferences neutral, modal, feedback, unseen alternatives, responsive sizes, reduced motion, session reload; no JavaScript errors')
     browser.close()

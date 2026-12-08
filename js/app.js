@@ -183,6 +183,18 @@
   function feedbackButtons(b) {
     return `<div class="feedback" aria-label="Feedback voor ${esc(b.title)}"><button data-feedback="1" data-id="${b.id}" aria-pressed="${state.feedback[b.id] === 1}">👍 Dit lijkt me leuk</button><button data-feedback="-1" data-id="${b.id}" aria-pressed="${state.feedback[b.id] === -1}">👎 Niks voor mij</button></div>`;
   }
+  function shelfLabel(book) {
+    // Catalogue letters describe the shelf, not school level or availability.
+    const labels = [
+      ["aura", "excel"].includes(book.catalogSource) ? book.catalogLevel : null,
+      ...(book.excelSources ?? []).map((row) => row.catalogLevel),
+    ];
+    const letters = new Set(labels.flatMap((label) => {
+      const match = String(label ?? "").trim().match(/^([BCD])(?=$|[\s:/-]|\+(?=$|[\s:/-]))/i);
+      return match ? [match[1].toUpperCase()] : [];
+    }));
+    return letters.size === 1 ? `Te vinden bij ${[...letters][0]}` : "Kastindeling onbekend";
+  }
   function results(keep = false) {
     const version = ++resultVersion;
     if (!keep) {
@@ -197,7 +209,7 @@
       `<main class="results"><span class="eyebrow">JOUW SMAAK, VERTAALD NAAR VERHALEN</span><h1>${current.length === 5 ? "Vijf verhalen." : current.length ? `${current.length} verhalen.` : "Geen matches."}<br><em>${current.length ? "Helemaal jouw smaak." : "Pas je antwoorden aan."}</em></h1><p>Een startpunt om iets nieuws te ontdekken. Bij voldoende gegevens tonen we een geschat matchpercentage. Bij beperkte gegevens tonen we inhoudelijke aanwijzingen, zonder percentage.</p><p class="notice">${esc(collectionNote)}</p>${!current.length ? '<p role="status">Geen beschikbare matches gevonden bij jouw leesprofiel. Pas je antwoorden aan of bekijk de schoolcatalogus.</p>' : ""}<div class="book-grid">${current
         .map(
           (b, i) =>
-            `<article class="book-card ${i === 0 ? "featured" : ""}"><button class="book-open" data-book="${b.id}" aria-label="Bekijk ${esc(b.title)}"><div class="cover-wrap"><img data-cover="${b.id}" src="${coverService.fallback(b)}" alt="Omslag ${esc(b.title)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><small class="cover-note" data-cover-note="${b.id}">Omslag wordt geladen</small></div><div class="book-text">${i === 0 ? '<span class="top-pick">✦ JOUW BESTE MATCH</span>' : ""}<span class="match">${b.matchMode === "evidence" ? "Inhoudelijke aanwijzingen" : `${b.matchScore}% match`}</span><h2>${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><div class="tags">${b.interests
+            `<article class="book-card ${i === 0 ? "featured" : ""}"><button class="book-open" data-book="${b.id}" aria-label="Bekijk ${esc(b.title)}" aria-describedby="book-shelf-${i}"><div class="cover-wrap"><img data-cover="${b.id}" src="${coverService.fallback(b)}" alt="Omslag ${esc(b.title)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><small class="cover-note" data-cover-note="${b.id}">Omslag wordt geladen</small></div><div class="book-text">${i === 0 ? '<span class="top-pick">✦ JOUW BESTE MATCH</span>' : ""}<span class="match">${b.matchMode === "evidence" ? "Inhoudelijke aanwijzingen" : `${b.matchScore}% match`}</span><h2>${esc(b.title)}</h2><p class="author">${esc(b.author)}</p><p id="book-shelf-${i}" class="book-shelf">${shelfLabel(b)}</p><div class="tags">${b.interests
               .slice(0, 3)
               .map((t) => `<span>${esc(t)}</span>`)
               .join(

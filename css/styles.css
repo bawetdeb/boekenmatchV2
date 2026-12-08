@@ -450,6 +450,12 @@ h2 {
   margin: 0 0 14px;
   font-size: 14px;
 }
+.book-shelf {
+  margin: -7px 0 14px;
+  color: #61348c;
+  font-size: 13px;
+  font-weight: 700;
+}
 .tags {
   display: flex;
   gap: 6px;
